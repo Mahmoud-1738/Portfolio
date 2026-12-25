@@ -1,30 +1,19 @@
-import React, { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef } from "react";
 import Footer from "../../components/Footer.jsx";
 import { useReveal } from "../../hooks/useReveal.js";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import "./Contact.css";
 
-// 1. Go to https://web3forms.com  2. Enter mahmous2234@gmail.com  3. Copy the
-// access key it emails you  4. Paste it here (replacing the text below).
 const ACCESS_KEY = "91d82958-01be-4d15-b606-e9a8e3c9e5d8";
 
 function Contact() {
   const [status, setStatus] = useState(null); // null | "sending" | "sent" | "error"
   const pageRef = useRef(null);
 
-  // Clear any leftover ScrollSmoother transform (from Projects) so this fixed
-  // page measures against the viewport, not a transformed ancestor.
-  useLayoutEffect(() => {
-    ["#smooth-wrapper", "#smooth-content"].forEach((sel) => {
-      const el = document.querySelector(sel);
-      if (el) el.style.transform = "";
-    });
-  }, []);
-
   useReveal(pageRef, [], { scroll: false }); // one-screen page → animate on mount
   usePageMeta(
     "Contact",
-    "Get in touch with Mahmoud — let's build something together."
+    "Get in touch with Mahmoud — let's build something together.",
   );
 
   const handleSubmit = async (e) => {
@@ -43,7 +32,7 @@ function Contact() {
         body: data,
       });
       const json = await res.json();
-      if (json.success) {
+      if (res.ok && json.success) {
         setStatus("sent");
         form.reset();
       } else {
@@ -56,40 +45,63 @@ function Contact() {
 
   return (
     <div className="contact-page" ref={pageRef}>
-      {/* blurred rectangle = soft glow */}
-      <div className="contact-glow" aria-hidden="true"></div>
-      <div className="contact-glow2" aria-hidden="true"></div>
-      <div className="contact-glow3" aria-hidden="true"></div>
-
       <div className="contact-inner">
         {/* ---------- Left ---------- */}
         <div className="contact-left">
-          <h1 className="contact-big" data-reveal="left">LETS BUILD</h1>
+          <h1 className="contact-big" data-reveal="left">
+            LET’S BUILD
+          </h1>
           <p className="contact-lead" data-reveal>
-            Have a project in mind, or just want to say hi? Drop me a message
-            and I&apos;ll get back to you soon.
+            I’m looking for an internship or part-time work in web development.
+            Tell me about your team or a project you have in mind.
           </p>
+          <a className="contact-email" href="mailto:mahmous2234@gmail.com">
+            mahmous2234@gmail.com ↗
+          </a>
         </div>
 
-        {/* ---------- Form ---------- */}
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <h2 className="contact-form__title" data-reveal="right">Contact</h2>
-
+        <form
+          className="contact-form"
+          onSubmit={handleSubmit}
+          onChange={() => {
+            if (status !== "sending") setStatus(null);
+          }}
+        >
+          <h2 className="contact-form__title" data-reveal="right">
+            Get in touch
+          </h2>
           <div className="contact-form__row" data-reveal>
-            <input type="text" name="firstName" placeholder="Name*" required />
-            <input type="text" name="lastName" placeholder="Name*" required />
+            <label>
+              First name
+              <input
+                type="text"
+                name="firstName"
+                autoComplete="given-name"
+                required
+              />
+            </label>
+            <label>
+              Last name
+              <input
+                type="text"
+                name="lastName"
+                autoComplete="family-name"
+                required
+              />
+            </label>
           </div>
-
-          <input type="email" name="email" placeholder="Email*" required data-reveal />
-
-          <input
-            type="text"
-            name="source"
-            placeholder="How did you hear about me?"
-            data-reveal
-          />
-
-          <textarea name="message" placeholder="Message*" required data-reveal></textarea>
+          <label data-reveal>
+            Email
+            <input type="email" name="email" autoComplete="email" required />
+          </label>
+          <label data-reveal>
+            How did you hear about me? (optional)
+            <input type="text" name="source" />
+          </label>
+          <label data-reveal>
+            Message
+            <textarea name="message" rows="4" required />
+          </label>
 
           {/* Honeypot — hidden field to trap spam bots. */}
           <input
@@ -105,17 +117,18 @@ function Contact() {
             className="contact-form__submit"
             disabled={status === "sending"}
           >
-            {status === "sending" ? "Sending..." : "Submit"}
+            {status === "sending" ? "Sending..." : "Send message"}
           </button>
 
           {status === "sent" && (
-            <p className="contact-form__status is-ok">
+            <p role="status" className="contact-form__status is-ok">
               Thanks! Your message has been sent.
             </p>
           )}
           {status === "error" && (
-            <p className="contact-form__status is-err">
-              Something went wrong. Please try again.
+            <p role="alert" className="contact-form__status is-err">
+              Your message couldn’t be sent. Please try again or email me
+              directly.
             </p>
           )}
         </form>

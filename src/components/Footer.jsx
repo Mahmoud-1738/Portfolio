@@ -1,34 +1,25 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import cvUrl from "../assets/CV.pdf?url";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
-function Footer() {
+function Footer({ home = false }) {
   return (
     <footer className="site-footer">
-      <span>@2026</span>
-
+      <span>© {new Date().getFullYear()} Mahmoud Suliman</span>
+      <a className="site-email" href="mailto:mahmous2234@gmail.com">
+        mahmous2234@gmail.com
+      </a>
       <div className="site-footer__links">
-        <a href="mailto:mahmous2234@gmail.com">mahmous2234@gmail.com</a>
-        {/* TODO: replace with your real LinkedIn profile URL */}
-        <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
-          Linkedin
-        </a>
         <a
           href="https://github.com/Mahmoud-1738"
           target="_blank"
           rel="noreferrer"
         >
-          GitHub
+          GitHub <span aria-hidden="true">↗</span>
         </a>
-        <a href={cvUrl} target="_blank" rel="noreferrer">
-          CV
-        </a>
+        <Link to={home ? "/contact" : "/"}>
+          {home ? "Contact" : "Home"} <span aria-hidden="true">↗</span>
+        </Link>
       </div>
-
-      <NavLink to="/contact" className="site-footer__link">
-        contact
-      </NavLink>
     </footer>
   );
 }

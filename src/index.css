@@ -7,9 +7,7 @@
 }
 @font-face {
   font-family: "Inter";
-  src:
-    url("./assets/Inter_18pt-ExtraLight.woff2") format("woff2"),
-    url("./assets/Inter_18pt-ExtraLight.ttf") format("truetype");
+  src: url("./assets/Inter-Regular.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -21,9 +19,7 @@
 }
 
 :root {
-  --bgc1: #0039a2;
-  --bgc2: #000000;
-  --text1: #ffffff;
+  --gutter: clamp(18px, 4.2vw, 90px);
 
   /* shared page tones + the blue→black hero gradient used across pages */
   --page-bg: #05070d;
@@ -38,12 +34,7 @@
 
 html,
 body {
-  overflow-x: clip; /* hide the incoming page while it sits off-screen */
-}
-
-/* elements wait hidden until the reveal animation runs (no flash on load/nav) */
-[data-reveal] {
-  opacity: 0;
+  overflow-x: clip;
 }
 
 /* visually hidden but readable by screen readers / SEO */
@@ -64,25 +55,41 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-[tabindex]:focus-visible {
+[tabindex="0"]:focus-visible {
   outline: 2px solid #6ea8ff;
   outline-offset: 3px;
 }
 
 body {
-  background: linear-gradient(var(--bgc1), var(--bgc2));
   min-height: 100vh;
   margin: 0;
-}
-
-#name {
-  font-family: "GTProelium";
-  font-size: 24px;
+  font:
+    16px/1.5 Inter,
+    sans-serif;
   color: white;
+  background: var(--page-bg);
 }
-
-.big-text {
-  font-family: "GTProelium";
-  font-size: clamp(110px, 20vw, 360px);
-  color: white;
+h1,
+h2,
+h3 {
+  font-weight: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+main:focus {
+  outline: none;
+}
+.service-tag {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ffffff10;
+  font-size: 13px;
+  color: #e3ebff;
 }

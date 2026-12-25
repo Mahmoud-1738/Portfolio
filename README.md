@@ -1,96 +1,33 @@
-# Mahmoud — Portfolio
+# Mahmoud Suliman — Web developer portfolio
 
-A personal portfolio for a web developer, built with React + Vite. It features
-an animated home hero, a filterable projects gallery with per‑project detail
-pages, an interactive about page, and a working contact form. Motion is powered
-by GSAP, and the projects hero shows a 3D phone via React Three Fiber.
+React 19, React Router and Vite. The landing page uses a responsive SVG wave and animated type. GSAP handles section reveals. The Projects page loads its interactive phone separately on larger screens when motion is enabled.
 
-## Tech stack
+## Run locally
 
-- **React 19** + **Vite** — app & build tooling
-- **React Router** — client‑side routing
-- **GSAP** (`ScrollTrigger`, `ScrollSmoother`, `SplitText`) + `@gsap/react` — animations
-- **React Three Fiber** + **drei** + **three** — the 3D phone
-- **Web3Forms** — contact form submissions (no backend)
+Use Node 22.13+ or Node 24 and npm.
 
-## Getting started
-
-```bash
-npm install     # install dependencies
-npm run dev     # start the dev server (http://localhost:5173)
-npm run build   # production build → dist/
-npm run preview # preview the production build
-npm run lint    # run ESLint
+```sh
+npm ci
+npm run dev
 ```
 
-## Pages
+Open the local URL printed by Vite. Run `npm run lint` and `npm run build` to check the source. Run `npm run preview` to serve the production build in `dist/`. The provided Vercel and Netlify rewrites support direct entry to project routes.
 
-| Route            | Page      | Notes                                                        |
-| ---------------- | --------- | ----------------------------------------------------------- |
-| `/`              | Home      | Fixed hero; scroll/swipe/arrows cycle the big word, click it to open that page |
-| `/projects`      | Projects  | Single / list / grid views, search + sort, smooth scrolling |
-| `/projects/:id`  | Project   | Per‑project detail (media, highlights, code, role, download) |
-| `/about`         | About     | Intro, marquee, services carousel, tech stack, CTA          |
-| `/contact`       | Contact   | Contact form (Web3Forms)                                     |
+## Content
 
-## Project structure
+- Edit [project entries](src/data/projects.js) to change the order, copy, stack, team type and external links. Each project needs a unique route ID, at least one image and a matching caption for each image. Use `live` for a website and `repository` for GitHub.
+- The [EJH Photography website](https://www.ejhphotography.com/en) is the public destination for the team project. The [source repository](https://github.com/Levi-Elias/EJH-Photography) was unavailable to visitors during the review. The case study uses the supplied project README and screenshots of the public website. Photography © EJH Photography.
+- Update the CV in `src/assets/CV.pdf`. The header links directly to the bundled file.
+- The contact form uses Web3Forms. The existing public access key is in [Contact.jsx](src/pages/Contact/Contact.jsx). Keep the Web3Forms recipient, on-page email and CV current. Check the deployed domain in Web3Forms before relying on live delivery.
 
-```
-src/
-├─ AnimatedRoutes.jsx      # routes + ScrollSmoother setup
-├─ components/
-│  ├─ Header.jsx           # nav with animated active underline
-│  ├─ Footer.jsx           # shared footer
-│  └─ Phone.jsx            # loads the 3D phone model
-├─ data/
-│  └─ projects.js          # single source of truth for projects
-├─ hooks/
-│  ├─ useReveal.js         # data-reveal scroll/mount animations
-│  └─ usePageMeta.js       # per-page <title> + description
-└─ pages/
-   ├─ Home/  About/  Contact/  projects/
-```
+## Manual checks
 
-## Customizing
+1. On Home, use the mouse wheel, swipe, keyboard arrows and slide buttons. Check the destination for each word.
+2. On Projects, switch between the three views, filter by team or solo, search by technology, change year order and clear an empty result.
+3. Open an individual project directly, use the gallery buttons and arrow keys, and check its website or source link.
+4. Test About and Contact at narrow widths. Test form responses with a mocked endpoint to avoid sending test messages.
+5. Turn on reduced motion and verify that the content is readable and the 3D model stays unloaded.
 
-### Projects
+## Credits and performance
 
-Edit [`src/data/projects.js`](src/data/projects.js). Each project supports:
-`name`, `year`, `date`, `category`, `services`, `featured`, `image`, `video`,
-`description`, `highlights`, `code`, `download`, `teamType`, `role`.
-
-Put screenshots/videos in `public/projects/` and reference them, e.g.
-`image: "/projects/my-shot.png"`.
-
-### Images
-
-- **About photo:** add `public/about-me.jpg`
-- **Social share image:** add `public/og-image.png`
-
-### Contact form
-
-The form uses Web3Forms. The access key lives in
-[`src/pages/Contact/Contact.jsx`](src/pages/Contact/Contact.jsx) (`ACCESS_KEY`).
-It's a public key, safe to commit. When you deploy, add your live domain in the
-Web3Forms dashboard so production submissions are accepted.
-
-### 3D phone
-
-The model is imported in [`src/components/Phone.jsx`](src/components/Phone.jsx).
-Swap the `.glb` there (embedded textures recommended). Adjust `scale` /
-`rotation` on `<Phone …/>` in the Projects hero. Keep models small — large
-`.glb` files load slowly.
-
-## Animations
-
-- Text marked with `data-reveal` (optionally `data-reveal="left|right|zoom|…"`)
-  animates in via [`useReveal`](src/hooks/useReveal.js). Long pages use
-  ScrollTrigger; single‑screen pages animate on mount.
-- Respects `prefers-reduced-motion` (animations are skipped).
-
-## Notes
-
-- The three.js bundle is large, so the build prints a chunk‑size warning — this
-  is expected, not an error.
-- Home and Contact are fixed single‑screen pages; leaving the Projects page
-  clears ScrollSmoother's inline transform so their layout stays correct.
+[Phone model by TechFreak](https://sketchfab.com/3d-models/iphone-15-pro-max-black-b6a3fb1799024cfe80537dbc92dabfdf), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model was recompressed with Meshopt for local decoding. The Three.js chunk exceeds Vite’s default size warning threshold and is lazy-loaded only on the Projects route. Original project images remain available in the source tree. The website serves WebP versions from `src/assets/work/`.

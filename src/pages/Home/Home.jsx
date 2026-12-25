@@ -1,227 +1,196 @@
-import React, { useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import "./Home.css";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import SplitText from "gsap/SplitText";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
+import Footer from "../../components/Footer.jsx";
+import "./Home.css";
 
-gsap.registerPlugin(useGSAP, SplitText);
+const slides = [
+  { title: "Portfolio", path: "/projects", action: "View projects" },
+  { title: "Projects", path: "/projects", action: "Explore my work" },
+  { title: "About", path: "/about", action: "Get to know me" },
+  { title: "Contact", path: "/contact", action: "Get in touch" },
+];
 
-const WORDS = ["#portfolio", "#project", "#about", "#contact"];
-// where each word links to (same order as WORDS)
-const PATHS = ["/", "/projects", "/about", "/contact"];
+function Arrow({ angle = 0 }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      style={{ transform: `rotate(${angle}deg)` }}
+      aria-hidden="true"
+    >
+      <path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+// Interpolating the control points makes each fan converge into a single crest.
+const waves = (
+  <svg
+    className="waves"
+    viewBox="0 0 1440 800"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="wave-ink">
+        <stop stopColor="#80c0ff" />
+        <stop offset=".23" stopColor="#377aff" />
+        <stop offset=".5" stopColor="#1c57fb" stopOpacity=".12" />
+        <stop offset=".8" stopColor="#679bff" />
+        <stop offset="1" stopColor="#96caff" />
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#wave-ink)" strokeWidth=".85">
+      {Array.from({ length: 68 }, (_, i) => {
+        const t = i / 67;
+        return (
+          <path
+            key={i}
+            opacity={0.16 + 0.6 * (1 - t) ** 2}
+            d={`M-40 ${420 + 280 * t}
+              C${160 + 80 * t} ${682 - 40 * t} ${310 - 80 * t} ${680 - 550 * t} 725 ${406 + 30 * t}
+              S${1260 - 20 * t} ${40 + 125 * t} 1480 ${315 - 200 * t}`}
+          />
+        );
+      })}
+    </g>
+  </svg>
+);
 
 function Home() {
-  const indexRef = useRef(0);
-  const animatingRef = useRef(false);
-  const navigate = useNavigate();
-  usePageMeta("", "Mahmoud — web developer portfolio.");
+  const [index, setIndex] = useState(0);
+  const touchY = useRef(null);
+  const current = slides[index];
+  usePageMeta(
+    "",
+    "Mahmoud Suliman, a web developer studying in Utrecht. Explore my apps, websites and interactive projects.",
+  );
 
-  // go to the page of the word currently on screen
-  const openCurrent = () => navigate(PATHS[indexRef.current]);
-
-  useGSAP(() => {
-    // Lock page scrolling immediately (synchronously) so the cleanup below
-    // can reliably restore it when leaving Home. The animation is driven
-    // manually by the listeners.
-    const prevHtml = document.documentElement.style.overflow;
-    const prevBody = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-
-    // Clear any leftover transform from ScrollSmoother (Projects page) so the
-    // fixed hero measures against the viewport, not a transformed ancestor.
-    gsap.set(["#smooth-wrapper", "#smooth-content"], { clearProps: "transform" });
-
-    let tl = null;
-
-    const go = (dir) => {
-      if (!tl || animatingRef.current) return;
-      const next = Math.min(
-        WORDS.length - 1,
-        Math.max(0, indexRef.current + dir),
+  useEffect(() => {
+    let lastWheel = -Infinity;
+    function onWheel(event) {
+      if (
+        event.ctrlKey ||
+        Math.abs(event.deltaY) < 6 ||
+        document.documentElement.scrollHeight > window.innerHeight + 1
+      )
+        return;
+      const elapsed = event.timeStamp - lastWheel;
+      lastWheel = event.timeStamp;
+      if (elapsed < 160) return;
+      setIndex((i) =>
+        Math.max(0, Math.min(slides.length - 1, i + Math.sign(event.deltaY))),
       );
-      if (next === indexRef.current) return; // at an end → do nothing
-
-      indexRef.current = next;
-      animatingRef.current = true;
-      tl.tweenTo("state-" + next, {
-        onComplete: () => {
-          animatingRef.current = false;
-        },
-      });
-    };
-
-    const onWheel = (e) => {
-      e.preventDefault();
-      if (Math.abs(e.deltaY) < 8) return;
-      go(e.deltaY > 0 ? 1 : -1);
-    };
-
-    let touchY = 0;
-    const onTouchStart = (e) => {
-      touchY = e.touches[0].clientY;
-    };
-    const onTouchMove = (e) => {
-      e.preventDefault();
-      const delta = touchY - e.touches[0].clientY;
-      if (Math.abs(delta) < 30) return;
-      go(delta > 0 ? 1 : -1);
-      touchY = e.touches[0].clientY;
-    };
-
-    const onKey = (e) => {
-      if (e.key === "ArrowDown") go(1);
-      if (e.key === "ArrowUp") go(-1);
-    };
-
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: false });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    }
+    function onKey(event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[
+        event.key
+      ];
+      if (!step) return;
+      if (
+        document.documentElement.scrollHeight > innerHeight &&
+        ["ArrowUp", "ArrowDown"].includes(event.key)
+      )
+        return;
+      event.preventDefault();
+      setIndex((i) => (i + step + slides.length) % slides.length);
+    }
+    window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("keydown", onKey);
-
-    // Build the timeline once fonts are ready (SplitText needs the real font).
-    document.fonts.ready.then(() => {
-      const splits = WORDS.map((id) => new SplitText(id, { type: "chars" }));
-
-      gsap.set(".big-text", { opacity: 1 });
-      splits.forEach((split, i) => {
-        gsap.set(split.chars, {
-          opacity: i === 0 ? 1 : 0,
-          y: i === 0 ? 0 : 160,
-        });
-      });
-
-      gsap.set(".scroll-indicator__line", {
-        backgroundColor: "rgba(255,255,255,0.25)",
-      });
-      gsap.set("#ind-0", { backgroundColor: "#ffffff" });
-
-      // A paused timeline with a label at each word. Scrolling tweens to the
-      // next/previous label and the animation plays itself.
-      tl = gsap.timeline({ paused: true });
-      tl.addLabel("state-0", 0);
-
-      splits.forEach((split, i) => {
-        if (i === 0) return;
-        const prev = splits[i - 1];
-
-        tl.to(prev.chars, { opacity: 0, y: -80, stagger: 0.02 });
-        tl.to(split.chars, { opacity: 1, y: 0, stagger: 0.02 }, "<");
-        tl.to(
-          `#ind-${i - 1}`,
-          { backgroundColor: "rgba(255,255,255,0.25)" },
-          "<",
-        );
-        tl.to(`#ind-${i}`, { backgroundColor: "#ffffff" }, "<");
-
-        tl.addLabel("state-" + i);
-      });
-
-      // One-time intro for the side labels.
-      gsap.from("#home-title1", {
-        y: 75,
-        opacity: 0,
-        duration: 1.5,
-        ease: "power4.out",
-      });
-      gsap.from("#home-title2", {
-        y: -75,
-        opacity: 0,
-        duration: 1.5,
-        ease: "power4.out",
-      });
-    });
-
     return () => {
       window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = prevHtml;
-      document.body.style.overflow = prevBody;
-      if (tl) tl.kill();
     };
-  });
+  }, []);
+
+  function stepBy(step) {
+    setIndex((i) => (i + step + slides.length) % slides.length);
+  }
 
   return (
-    <section className="home">
-      {/* single h1 for SEO — visually hidden, the big words are decorative */}
-      <h1 className="sr-only">Mahmoud — Web Developer Portfolio</h1>
-
-      <div className="home-row">
-        <p className="home-title" id="home-title1">
-          Web
-        </p>
-
-        <div
-          className="big-text-container"
-          onClick={openCurrent}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              openCurrent();
-            }
-          }}
-          role="link"
-          tabIndex={0}
-          aria-label="Open the page of the word shown"
-          title="Open page"
-        >
-          <div className="big-text" id="portfolio">
-            Portfolio
-          </div>
-          <div className="big-text" id="project">
-            Project
-          </div>
-          <div className="big-text" id="about">
-            About
-          </div>
-          <div className="big-text" id="contact">
-            Contact
-          </div>
-        </div>
-
-        <p className="home-title" id="home-title2">
-          Developer
-        </p>
-      </div>
-
-      <footer className="home-footer">
-        <section className="scroll-indicator">
-          <div className="scroll-indicator__line" id="ind-0"></div>
-          <div className="scroll-indicator__line" id="ind-1"></div>
-          <div className="scroll-indicator__line" id="ind-2"></div>
-          <div className="scroll-indicator__line" id="ind-3"></div>
-        </section>
-
-        <div className="home-footer__meta">
-          <span>@2026</span>
-          <div className="home-footer__links">
-            <a href="mailto:mahmous2234@gmail.com">mahmous2234@gmail.com</a>
-            {/* TODO: replace with your real LinkedIn profile URL */}
-            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
-              Linkedin
-            </a>
-            <a
-              href="https://github.com/Mahmoud-1764"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-          </div>
-          <button
-            type="button"
-            className="home-footer__contact"
-            onClick={() => navigate("/contact")}
+    <div className="home">
+      {waves}
+      <section
+        className="home-stage"
+        onTouchStart={(e) => {
+          touchY.current = e.touches.length === 1 ? e.touches[0].clientY : null;
+        }}
+        onTouchEnd={(e) => {
+          if (
+            touchY.current == null ||
+            document.documentElement.scrollHeight > innerHeight
+          )
+            return;
+          const delta = touchY.current - e.changedTouches[0].clientY;
+          if (Math.abs(delta) > 40) stepBy(Math.sign(delta));
+        }}
+      >
+        <h1 className="home-role">
+          <span className="sr-only">Mahmoud Suliman, </span>Web Developer
+        </h1>
+        <Link className="home-destination" to={current.path}>
+          <span
+            className="home-word"
+            key={index}
+            role="img"
+            aria-label={current.title}
           >
-            contact
+            {[...current.title].map((letter, n) => (
+              <span key={n} style={{ animationDelay: n * 24 + "ms" }}>
+                {letter}
+              </span>
+            ))}
+          </span>
+          <span className="home-action">
+            {current.action} <Arrow angle={-45} />
+          </span>
+        </Link>
+      </section>
+      <div className="slide-controls">
+        <div className="explore-hint">
+          <svg
+            width="17"
+            height="24"
+            viewBox="0 0 17 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="1" y="1" width="15" height="22" rx="7.5" />
+            <path d="M8.5 6v5" strokeWidth="1.5" />
+          </svg>
+          <span>Scroll to explore</span>
+          <span>Swipe to explore</span>
+        </div>
+        <div className="slide-select">
+          <span aria-live="polite" aria-atomic="true">
+            <span className="sr-only">{current.title} </span>0{index + 1}{" "}
+            <span className="slide-total">/ 0{slides.length}</span>
+          </span>
+          <button onClick={() => stepBy(-1)} aria-label="Previous slide">
+            <Arrow angle={180} />
+          </button>
+          <button onClick={() => stepBy(1)} aria-label="Next slide">
+            <Arrow />
           </button>
         </div>
-      </footer>
-    </section>
+      </div>
+      <div className="slide-progress">
+        {slides.map(({ title }, i) => (
+          <button
+            key={title}
+            aria-label={`Show ${title}`}
+            aria-pressed={i === index}
+            onClick={() => setIndex(i)}
+          />
+        ))}
+      </div>
+      <Footer home />
+    </div>
   );
 }
 

@@ -1,27 +1,35 @@
-import React, { useState, useRef, Suspense } from "react";
+import { lazy, useState, useSyncExternalStore, Suspense } from "react";
 import { Link } from "react-router-dom";
-import { Canvas } from "@react-three/fiber";
-import { Environment, Float, OrbitControls } from "@react-three/drei";
-import { Phone } from "../../components/Phone.jsx";
-import { PROJECTS, getThumbnail } from "../../data/projects.js";
-import { useReveal } from "../../hooks/useReveal.js";
+import { PROJECTS } from "../../data/projects.js";
+import Footer from "../../components/Footer.jsx";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import "./Projects.css";
 
+const Phone = lazy(() => import("../../components/Phone.jsx"));
+
+const phoneQuery = window.matchMedia(
+  "(min-width: 861px) and (prefers-reduced-motion: no-preference)",
+);
+function onPhoneChange(update) {
+  phoneQuery.addEventListener("change", update);
+  return () => phoneQuery.removeEventListener("change", update);
+}
+
 function Projects() {
-  const [view, setView] = useState("single"); // "single" | "list" | "grid"
+  const [view, setView] = useState("grid"); // "single" | "list" | "grid"
   const [sortDesc, setSortDesc] = useState(true);
   const [query, setQuery] = useState("");
-  const pageRef = useRef(null);
+  const [type, setType] = useState("");
   usePageMeta("Projects", "Selected work and projects by Mahmoud.");
 
   const q = query.trim().toLowerCase();
   const projects = PROJECTS.filter(
     (p) =>
-      !q ||
-      p.name.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.services.some((s) => s.toLowerCase().includes(q)),
+      (!q ||
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.services.some((s) => s.toLowerCase().includes(q))) &&
+      (!type || type === p.teamType),
   ).sort((a, b) => (sortDesc ? b.year - a.year : a.year - b.year));
 
   const services = (p) =>
@@ -31,42 +39,22 @@ function Projects() {
       </span>
     ));
 
-  const shot = (p, phClass) => {
-    const thumb = getThumbnail(p);
-    return thumb ? (
-      <img src={thumb} alt={p.name} />
-    ) : (
-      <div className={phClass}>{p.name}</div>
-    );
-  };
-
-  // Re-run the reveal when the view or search changes (cards re-render).
-  useReveal(pageRef, [view, query]);
+  const showPhone = useSyncExternalStore(
+    onPhoneChange,
+    () => phoneQuery.matches,
+  );
 
   return (
-    <div className="projects-page" ref={pageRef}>
-      {/* ---------- Hero ---------- */}
+    <div className="projects-page">
       <section className="projects-hero">
-        <h1 className="projects-big" data-reveal="zoom">
-          PROJECTS
-        </h1>
-
-        {/* 3D phone */}
-        <div className="projects-phone-slot">
-          <Canvas camera={{ position: [0, 0, 6], fov: 35 }}>
+        <h1 className="projects-big">PROJECTS</h1>
+        {showPhone && (
+          <div className="projects-phone-slot" aria-hidden="true">
             <Suspense fallback={null}>
-              <ambientLight intensity={0.6} />
-              <directionalLight position={[5, 5, 5]} intensity={1.5} />
-              <Float speed={2} rotationIntensity={1} floatIntensity={1.5}>
-                <Phone scale={20} rotation={[0, Math.PI, 0]} />
-              </Float>
-              <Environment preset="city" />
+              <Phone />
             </Suspense>
-            <OrbitControls enableZoom={false} enablePan={false} />
-          </Canvas>
-        </div>
-
-        <p className="projects-scroll-hint">SCROLL FOR MORE</p>
+          </div>
+        )}
       </section>
 
       {/* ---------- Toolbar ---------- */}
@@ -79,6 +67,7 @@ function Projects() {
             className={"view-btn" + (view === "single" ? " is-active" : "")}
             onClick={() => setView("single")}
             aria-label="Single view"
+            aria-pressed={view === "single"}
           >
             <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
               <rect
@@ -98,6 +87,7 @@ function Projects() {
             className={"view-btn" + (view === "list" ? " is-active" : "")}
             onClick={() => setView("list")}
             aria-label="List view"
+            aria-pressed={view === "list"}
           >
             <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
               <rect
@@ -132,6 +122,7 @@ function Projects() {
             className={"view-btn" + (view === "grid" ? " is-active" : "")}
             onClick={() => setView("grid")}
             aria-label="Grid view"
+            aria-pressed={view === "grid"}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <rect
@@ -201,23 +192,32 @@ function Projects() {
               />
             </svg>
             <input
-              type="text"
-              placeholder="Search..."
+              type="search"
+              aria-label="Search projects"
+              placeholder="Search projects"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
 
-          {/* Service / Client are placeholders for future filtering. */}
-          <button type="button" className="filter-btn">
-            Service
-          </button>
-          <button type="button" className="filter-btn">
-            Client
-          </button>
+          <select
+            className="filter-btn"
+            aria-label="Project type"
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+          >
+            <option value="">All projects</option>
+            <option value="Team project">Team projects</option>
+            <option value="Solo project">Solo projects</option>
+          </select>
           <button
             type="button"
             className="filter-btn"
+            aria-label={
+              sortDesc
+                ? "Year, newest first, sort by oldest"
+                : "Year, oldest first, sort by newest"
+            }
             onClick={() => setSortDesc((s) => !s)}
           >
             Year
@@ -230,67 +230,57 @@ function Projects() {
 
       {/* ---------- Projects ---------- */}
       <section className={"projects-list projects-list--" + view}>
-        {/* GRID: images only */}
-        {view === "grid" &&
-          projects.map((p) => (
-            <Link
-              className="grid-card"
-              to={`/projects/${p.id}`}
-              key={p.id}
-              data-reveal
-            >
-              {shot(p, "grid-card__ph")}
-              <div className="grid-card__overlay">
-                <span className="grid-card__name">{p.name}</span>
-                <span className="grid-card__category">{p.category}</span>
+        {projects.map((p, i) => (
+          <Link className="work" to={`/projects/${p.id}`} key={p.id}>
+            {view !== "grid" && <span className="work-index">0{i + 1}</span>}
+            {view !== "list" && (
+              <div className="work-cover">
+                <img
+                  src={p.images[0]}
+                  alt=""
+                  loading={i < 2 ? "eager" : "lazy"}
+                />
               </div>
-            </Link>
-          ))}
-
-        {/* LIST: text rows only */}
-        {view === "list" &&
-          projects.map((p, i) => (
-            <Link
-              className="list-row"
-              to={`/projects/${p.id}`}
-              key={p.id}
-              data-reveal="left"
-            >
-              <span className="list-row__index">#{i + 1}</span>
-              <h3 className="list-row__name">{p.name}</h3>
-              <span className="list-row__category">{p.category}</span>
-              <div className="list-row__services">{services(p)}</div>
-            </Link>
-          ))}
-
-        {/* SINGLE: big image + info */}
-        {view === "single" &&
-          projects.map((p, i) => (
-            <Link
-              className="single-card"
-              to={`/projects/${p.id}`}
-              key={p.id}
-              data-reveal
-            >
-              <span className="single-card__index">#{i + 1}</span>
-              <div className="single-card__shot">
-                {shot(p, "single-card__ph")}
+            )}
+            <div className="work-info">
+              <div className="work-head">
+                <h2>
+                  {p.name} <span aria-hidden="true">↗</span>
+                </h2>
+                <span>{p.year}</span>
               </div>
-              <div className="single-card__info">
-                <div className="single-card__head">
-                  <h3 className="single-card__name">{p.name}</h3>
-                  <span className="single-card__year">{p.year}</span>
-                </div>
-                <span className="single-card__category">{p.category}</span>
-                <div className="single-card__services">{services(p)}</div>
-              </div>
-            </Link>
-          ))}
-
-        {projects.length === 0 && (
-          <p className="projects-empty">No projects match “{query}”.</p>
+              <span className="work-category">{p.category}</span>
+              {view === "single" && <p>{p.description}</p>}
+            </div>
+            {view !== "grid" && <div className="work-stack">{services(p)}</div>}
+          </Link>
+        ))}
+        {!projects.length && (
+          <div className="projects-empty" role="status">
+            <p>No projects match these filters.</p>
+            <button
+              type="button"
+              className="filter-btn"
+              onClick={() => {
+                setQuery("");
+                setType("");
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
         )}
       </section>
+      {showPhone && (
+        <p className="phone-credit">
+          <a href="https://sketchfab.com/3d-models/iphone-15-pro-max-black-b6a3fb1799024cfe80537dbc92dabfdf">
+            Phone model by TechFreak
+          </a>
+          {" · "}Compressed for web ·{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+      )}
+      <Footer />
     </div>
   );
 }

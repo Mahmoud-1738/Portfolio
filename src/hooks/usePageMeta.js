@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE = "Mahmoud";
+const SITE = "Mahmoud Suliman";
 
 /**
  * Sets the document <title> and meta description for the current page.

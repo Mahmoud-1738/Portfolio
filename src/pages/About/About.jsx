@@ -1,4 +1,5 @@
-import React, { useRef } from "react";
+import { Link } from "react-router-dom";
+import { useRef } from "react";
 import Footer from "../../components/Footer.jsx";
 import { useReveal } from "../../hooks/useReveal.js";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
@@ -181,7 +182,7 @@ const SERVICES = [
     list: [
       "React / Vite",
       "Responsive UI",
-      "Html & CSS",
+      "HTML & CSS",
       "JavaScript",
       "Components",
       "Accessibility",
@@ -190,7 +191,7 @@ const SERVICES = [
   {
     icon: ICONS.motion,
     title: "Animation & 3D",
-    desc: "Motion that supports the design instead of distracting from it — like the scroll effects and the 3D phone on this site.",
+    desc: "I use GSAP and Three.js to animate type, build scroll effects and add interactive models.",
     list: [
       "GSAP",
       "Scroll effects",
@@ -203,13 +204,13 @@ const SERVICES = [
   {
     icon: ICONS.backend,
     title: "Back-End",
-    desc: "The part you don't see: forms that arrive, data that's stored, and pages that keep working.",
+    desc: "I build APIs, connect forms to databases and give teams tools to edit their own content.",
     list: ["PHP", "APIs", "Databases", "Forms", "Integrations", "Deployment"],
   },
   {
     icon: ICONS.seo,
     title: "SEO & Performance",
-    desc: "Fast pages with clean markup: unique titles, meta descriptions, alt text and optimised assets.",
+    desc: "I write page descriptions, use semantic HTML and optimise images to keep pages light.",
     list: [
       "Meta tags",
       "Semantic HTML",
@@ -241,11 +242,12 @@ function About() {
   useReveal(pageRef);
   usePageMeta(
     "About",
-    "About Mahmoud — a web developer building fast, modern, interactive websites with React, GSAP and clean front-end engineering.",
+    "Mahmoud Suliman studies Creative Software Development at Grafisch Lyceum Utrecht and builds websites with React and PHP.",
   );
 
   const scroll = (dir) => {
-    trackRef.current?.scrollBy({ left: dir * 384, behavior: "smooth" });
+    const track = trackRef.current;
+    track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 24) });
   };
 
   return (
@@ -256,48 +258,43 @@ function About() {
           MAHMOUD
         </h1>
         <p className="about-hero__sub" data-reveal>
-          I&apos;m Mahmoud — a web developer focused on building fast, modern
-          and interactive websites. I turn ideas into polished products that
-          feel alive.
+          I’m Mahmoud Suliman, a web developer studying Creative Software
+          Development at Grafisch Lyceum Utrecht. I’m looking for an internship
+          or part-time role.
         </p>
       </section>
-
-      {/* ---------- About me ---------- */}
       <section className="about-intro">
-        <span className="about-intro__label" data-reveal="left">
+        <h2 className="about-intro__label" data-reveal="left">
           About me
-        </span>
-
+        </h2>
         <div className="about-intro__col" data-reveal>
           <p>
-            I&apos;m Mahmoud, a web development student at Grafisch Lyceum
-            Utrecht. I got into building websites because I like making things
-            people can actually click, scroll and use — not just look at.
+            I like working on the details people notice when they use a website.
+            How quickly can someone find the next act at a festival? Can they
+            place an order on a kiosk in their own language?
           </p>
           <p>
-            I work mostly with React, JavaScript and PHP, and I enjoy the
-            front-end side the most: layout, motion and the small details that
-            make a page feel finished. This portfolio is built from scratch with
-            React, Vite and GSAP.
+            I work mostly with React, JavaScript and PHP. My favourite part is
+            the front end, especially layout, typography and motion.
           </p>
         </div>
-
         <div className="about-intro__col" data-reveal>
           <p>
-            The projects here range from a cinema website with ticket booking to
-            a festival app built with a team. Each one taught me something new —
-            about code, but also about planning and working with others.
+            I built <Link to="/projects/Festival-App">U Festival</Link> on my
+            own, from the live map to the schedule editor. For{" "}
+            <Link to="/projects/Kiosk">Happy Herbivore</Link>, I worked with a
+            team on a self-service kiosk and animated the welcome screen.
           </p>
           <p>
-            Right now I&apos;m focused on getting better at animation, 3D on the
-            web and writing cleaner code. Next up: TypeScript and more back-end.
-            If you want to build something together, get in touch.
+            I’m exploring 3D on the web with Three.js. You can try it by
+            dragging the phone on the desktop{" "}
+            <Link to="/projects">projects page</Link>.
           </p>
         </div>
       </section>
 
       {/* ---------- Marquee ---------- */}
-      <section className="marquee">
+      <section className="marquee" aria-hidden="true">
         <div className="marquee__track">
           {/* two identical groups for a seamless loop */}
           <div className="marquee__group">
@@ -333,7 +330,13 @@ function About() {
           </div>
         </div>
 
-        <div className="services-track" ref={trackRef}>
+        <div
+          className="services-track"
+          ref={trackRef}
+          role="region"
+          aria-label="Development services"
+          tabIndex={0}
+        >
           {SERVICES.map((s) => (
             <article className="svc-card" key={s.title} data-reveal>
               <div className="svc-card__img">{s.icon}</div>
@@ -355,7 +358,7 @@ function About() {
       {/* ---------- Tech stack ---------- */}
       <section className="about-stack">
         <p className="about-stack__label" data-reveal>
-          Built with
+          Tools I use
         </p>
         <div className="stack-grid">
           {STACK.map((t) => (
@@ -378,20 +381,16 @@ function About() {
           ></div>
           <div className="about-cta__body">
             <span className="about-cta__logo" data-reveal="left">
-              MAHMOUD
+              WORK WITH ME
             </span>
             <p className="about-cta__text" data-reveal>
-              MBO student in Creative Software Development (level 4) with a
-              focus on web development. I work with PHP, Laravel, React, and
-              Vue, and I am looking for an internship or part-time job where I
-              can improve my skills in these areas and help build usable, modern
-              web applications. In the longer term, I want to move towards the
-              creative tech industry, particularly visual effects and game art.
-              My strengths: writing clean code without losing sight of the
-              design. I learn quickly, am proactive, and work just as easily
-              independently as in a team, from the initial idea to a completed
-              project.
+              I’m interested in teams where developers and designers work side
+              by side. I’d like to keep building web apps while learning more
+              about visual effects and game art.
             </p>
+            <Link className="about-contact" to="/contact">
+              Get in touch ↗
+            </Link>
           </div>
         </div>
       </section>

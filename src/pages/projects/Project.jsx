@@ -1,21 +1,20 @@
-import React, { useRef, useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { getProject, getGallery } from "../../data/projects.js";
+import { useCallback, useRef, useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { getProject } from "../../data/projects.js";
 import { useReveal } from "../../hooks/useReveal.js";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import Footer from "../../components/Footer.jsx";
 import "./Project.css";
 
-function Gallery({ images, name }) {
+function Gallery({ images, name, captions }) {
   const [active, setActive] = useState(0);
 
-  // Reset to the first photo whenever the project (and therefore the
-  // gallery) changes.
-  useEffect(() => setActive(0), [images]);
-
-  const go = (dir) => {
-    setActive((i) => (i + dir + images.length) % images.length);
-  };
+  const go = useCallback(
+    (dir) => {
+      setActive((i) => (i + dir + images.length) % images.length);
+    },
+    [images.length],
+  );
 
   // Left/right arrow keys switch photos when there's more than one.
   useEffect(() => {
@@ -26,12 +25,12 @@ function Gallery({ images, name }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [images.length]);
+  }, [go, images.length]);
 
   return (
     <div className="project-gallery">
       <div className="project-media">
-        <img src={images[active]} alt={`${name} — photo ${active + 1}`} />
+        <img src={images[active]} alt={`${name} — ${captions[active]}`} />
 
         {images.length > 1 && (
           <>
@@ -51,7 +50,7 @@ function Gallery({ images, name }) {
             >
               ›
             </button>
-            <span className="project-gallery__count">
+            <span className="project-gallery__count" aria-live="polite">
               {active + 1} / {images.length}
             </span>
           </>
@@ -68,7 +67,7 @@ function Gallery({ images, name }) {
                 "project-gallery__thumb" + (i === active ? " is-active" : "")
               }
               onClick={() => setActive(i)}
-              aria-label={`Show photo ${i + 1}`}
+              aria-label={`Show ${captions[i]}`}
               aria-current={i === active}
             >
               <img src={src} alt="" aria-hidden="true" />
@@ -82,13 +81,12 @@ function Gallery({ images, name }) {
 
 function Project() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const project = getProject(id);
   const pageRef = useRef(null);
 
   usePageMeta(
     project ? project.name : "Project",
-    project ? project.description : "Project details."
+    project ? project.description : "Project details.",
   );
   useReveal(pageRef, [id]);
 
@@ -99,9 +97,9 @@ function Project() {
           <p className="project-missing" data-reveal>
             Project not found.
           </p>
-          <button className="project-back" onClick={() => navigate("/projects")}>
+          <Link className="project-back" to="/projects">
             ← Back to projects
-          </button>
+          </Link>
         </div>
         <Footer />
       </div>
@@ -111,13 +109,9 @@ function Project() {
   return (
     <div className="project-page" ref={pageRef}>
       <div className="project-inner">
-        <button
-          className="project-back"
-          onClick={() => navigate("/projects")}
-          data-reveal="left"
-        >
+        <Link className="project-back" to="/projects" data-reveal="left">
           ← Back to projects
-        </button>
+        </Link>
 
         {/* ---------- Title ---------- */}
         <header className="project-head">
@@ -129,27 +123,26 @@ function Project() {
               {project.category}
             </p>
           </div>
-          <span className="project-year" data-reveal="right">
-            {project.year}
-          </span>
+          {(project.live || project.repository) && (
+            <a
+              className="project-download"
+              href={project.live || project.repository}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {project.live ? "Visit website ↗" : "View on GitHub ↗"}
+            </a>
+          )}
         </header>
 
-        {/* ---------- Media (video takes priority, else a photo gallery) ---------- */}
         <div className="project-media-block" data-reveal>
-          {project.video ? (
-            <div className="project-media">
-              <video src={project.video} controls poster={project.image || undefined} />
-            </div>
-          ) : (() => {
-              const gallery = getGallery(project);
-              return gallery.length > 0 ? (
-                <Gallery images={gallery} name={project.name} />
-              ) : (
-                <div className="project-media">
-                  <div className="project-media__ph">{project.name}</div>
-                </div>
-              );
-            })()}
+          <Gallery
+            key={id}
+            images={project.images}
+            name={project.name}
+            captions={project.captions}
+          />
+          {project.credit && <p className="photo-credit">{project.credit}</p>}
         </div>
 
         {/* ---------- Body ---------- */}
@@ -183,7 +176,7 @@ function Project() {
 
             {project.code && (
               <section data-reveal>
-                <h2 className="project-h2">Code</h2>
+                <h2 className="project-h2">{project.codeTitle}</h2>
                 <pre className="project-code">
                   <code>{project.code}</code>
                 </pre>
@@ -211,17 +204,6 @@ function Project() {
                 </div>
               </dd>
             </dl>
-
-            {project.download && (
-              <a
-                className="project-download"
-                href={project.download}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Try it / Download
-              </a>
-            )}
           </aside>
         </div>
       </div>

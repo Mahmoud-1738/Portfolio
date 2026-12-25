@@ -8,53 +8,79 @@
 
 /* ---------- Hero ---------- */
 .about-hero {
-  min-height: 36vh;
-  display: flex;
-  flex-direction: column;
+  padding: clamp(135px, 10.5vw, 190px) var(--gutter) clamp(70px, 7vw, 122px);
+}
+.about-profile {
+  display: grid;
+  grid-template-columns: 58% 42%;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 148px var(--gutter) 58px;
-  background: var(--hero-grad);
+  max-width: 1420px;
+  margin: auto;
 }
-
+.about-copy {
+  padding-left: 4%;
+}
 .about-big {
-  margin: 0 0 28px;
-  font-family: "GTProelium", sans-serif;
-  font-size: min(22vw, 26vh);
-  line-height: 0.95;
-  letter-spacing: -1px;
-  white-space: nowrap;
-  color: #d7dde8;
+  margin: 30px 0;
+  font:
+    min(13.2vw, 205px)/1 GTProelium,
+    sans-serif;
 }
-
 .about-hero__sub {
-  margin: 0;
-  max-width: 640px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 30px;
+  max-width: 520px;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.65;
+  text-wrap: pretty;
 }
-
+.about-portrait {
+  justify-self: center;
+  width: clamp(270px, 24vw, 395px);
+}
+.about-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: 50% 62%;
+  border-radius: 20px;
+  border: 1px solid #ffffff73;
+  box-shadow:
+    0 28px 65px #01092488,
+    0 0 60px #7dabff38;
+  transform: rotate(5deg);
+  transition: transform 0.5s ease;
+}
+.about-portrait:hover img {
+  transform: rotate(0);
+}
+.about-intro__label,
+.about-services__title {
+  margin: 0;
+  font:
+    clamp(38px, 3.8vw, 60px)/1 GTProelium,
+    sans-serif;
+  text-transform: uppercase;
+}
 /* ---------- About Us ---------- */
 .about-intro {
   display: grid;
-  grid-template-columns: 200px 1fr 1fr;
-  column-gap: 60px;
-  padding: 40px 60px;
-  max-width: 1300px;
+  grid-template-columns: minmax(160px, 0.7fr) 1fr 1fr;
+  column-gap: 4vw;
+  padding: 25px var(--gutter) 74px;
+  max-width: 1420px;
   margin: 0 auto;
 }
 
-.about-intro__label {
-  font-size: 18px;
-  color: #ffffff;
+.about-intro a {
+  color: white;
+  text-underline-offset: 4px;
 }
 
 .about-intro__col {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 22px;
 }
 
 .about-intro__col p {
@@ -116,7 +142,9 @@
 
 /* ---------- Services carousel ---------- */
 .about-services {
-  padding: 45px 60px 55px;
+  max-width: 1420px;
+  margin: auto;
+  padding: 72px var(--gutter) 35px;
 }
 
 .about-services__head {
@@ -124,13 +152,6 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 24px;
-}
-
-.about-services__title {
-  margin: 0;
-  font-family: "GTProelium", sans-serif;
-  font-size: 30px;
-  letter-spacing: 1px;
 }
 
 .carousel-arrows {
@@ -145,7 +166,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
+  border-radius: 50%;
   background: transparent;
   color: #ffffff;
   font-size: 20px;
@@ -178,14 +199,14 @@
   flex: 0 0 360px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: linear-gradient(160deg, #111b34, #090d15 75%);
   padding: 26px;
   display: flex;
   flex-direction: column;
 }
 
 .svc-card__img {
-  height: 200px;
+  height: 140px;
   border-radius: 8px;
   margin-bottom: 24px;
   display: flex;
@@ -197,7 +218,7 @@
 .svc-card__title {
   margin: 0 0 14px;
   font-family: "GTProelium", sans-serif;
-  font-size: 26px;
+  font-size: 36px;
   letter-spacing: 1px;
 }
 
@@ -221,7 +242,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.8);
 }
 
@@ -232,7 +253,7 @@
 
 /* ---------- Tech stack ---------- */
 .about-stack {
-  padding: 40px 60px 50px;
+  padding: 32px var(--gutter) 78px;
 }
 
 .about-stack__label {
@@ -245,7 +266,7 @@
 .stack-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  max-width: 1300px;
+  max-width: 1420px;
   margin: 0 auto;
 }
 
@@ -278,113 +299,87 @@
 
 /* ---------- CTA band ---------- */
 .about-cta {
-  padding: 20px 60px 60px;
+  padding: 0 var(--gutter) 72px;
 }
-
 .about-cta__card {
-  position: relative;
-  max-width: 1100px;
-  min-height: 350px;
+  max-width: 1420px;
   margin: 0 auto;
-  border-radius: 16px;
+  border-radius: 22px;
   overflow: hidden;
-  padding: 56px;
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 64px;
-  align-items: center;
-  border: 1px solid #ffffff;
-  /* background image (path is relative to this CSS file) */
-  background: url("../../assets/bg.png") center / cover no-repeat;
+  border: 1px solid #fff3;
 }
-
-.about-cta__img {
-  align-self: center;
-  width: 224px;
-  height: 347px;
-  border-radius: 4px;
-  background-color: #d4d4d4;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
 .about-cta__body {
   display: flex;
   flex-direction: column;
-  align-self: center;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  padding: clamp(44px, 6vw, 90px) var(--gutter);
 }
-
 .about-cta__logo {
-  font-family: "GTProelium", sans-serif;
-  font-size: 48px;
-  margin-bottom: 18px;
+  font:
+    clamp(54px, 9vw, 140px)/1 GTProelium,
+    sans-serif;
 }
-
 .about-cta__text {
   margin: 0;
-  max-width: 500px;
-  font-size: 19px;
+  max-width: 510px;
   line-height: 1.6;
-  color: #ffffff;
 }
-
-/* ---------- Responsive ---------- */
 @media (max-width: 860px) {
+  .about-hero {
+    padding-top: 175px;
+  }
   .about-intro {
     grid-template-columns: 1fr;
-    row-gap: 28px;
-    padding: 50px 24px;
+    row-gap: 24px;
   }
-
-  .about-services {
-    padding: 40px 24px 70px;
-  }
-
   .svc-card {
     box-sizing: border-box;
     flex-basis: min(100%, 340px);
     padding: 18px;
   }
-
-  .about-stack {
-    padding: 40px 24px 60px;
+  .about-portrait {
+    width: 29vw;
   }
-
   .stack-cell {
-    height: 120px;
-  }
-
-  .about-cta {
-    padding: 30px 24px 70px;
-  }
-
-  .about-cta__card {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    padding: 32px 18px;
-    gap: 26px;
+    height: 95px;
   }
 }
-.about-intro__label {
-  margin: 0;
-}
-.about-page a {
-  color: white;
-  text-underline-offset: 4px;
-}
-.about-contact {
-  margin-top: 24px;
-}
-.about-cta__img {
-  max-width: 100%;
-}
-@media (max-width: 480px) {
+@media (max-width: 660px) {
   .about-hero {
-    padding-top: 158px;
-    min-height: 0;
+    padding-top: 162px;
   }
+  .about-profile {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+  .about-copy {
+    padding: 0;
+    text-align: center;
+  }
+  .about-copy .eyebrow {
+    justify-content: center;
+  }
+  .about-big {
+    font-size: 23vw;
+    margin: 22px 0;
+  }
+  .about-hero__sub {
+    margin: 0 auto 24px;
+  }
+  .about-portrait {
+    width: min(62vw, 270px);
+  }
+  .about-hero .wave-sky {
+    height: 75%;
+  }
+  .about-stack,
+  .about-cta {
+    padding-bottom: 44px;
+  }
+}
+@media (max-width: 400px) {
   .svc-card__list {
     grid-template-columns: 1fr;
   }

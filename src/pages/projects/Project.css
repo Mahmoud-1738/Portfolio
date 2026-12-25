@@ -1,5 +1,5 @@
 .project-page {
-  background: linear-gradient(#001e66, var(--page-bg) 570px);
+  background: var(--page-bg);
   min-height: 100vh;
   color: #ffffff;
   font-family: "Inter", sans-serif;
@@ -11,12 +11,15 @@
 .project-inner {
   flex: 1; /* fill the space, keeping the footer at the bottom */
   width: 100%;
-  max-width: 1100px;
+  max-width: 1280px;
   margin: 0 auto;
   box-sizing: border-box;
-  padding: 130px 60px 80px;
+  padding: 120px var(--gutter) 80px;
 }
 
+.project-page > .wave-sky {
+  height: min(100%, clamp(575px, 55vw, 850px));
+}
 .project-back {
   display: inline-block;
   text-decoration: none;
@@ -26,7 +29,7 @@
   font-family: "Inter", sans-serif;
   font-size: 14px;
   padding: 9px 16px;
-  border-radius: 7px;
+  border-radius: 30px;
   cursor: pointer;
   transition:
     background 0.2s ease,
@@ -45,22 +48,22 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 24px;
-  margin: 40px 0 30px;
+  margin: 42px 0 38px;
 }
 
 .project-title {
-  margin: 0;
+  margin: 24px 0 0;
   font-family: "GTProelium", sans-serif;
-  font-size: clamp(36px, 11vw, 100px);
+  font-size: clamp(40px, 8.3vw, 136px);
   line-height: 1;
   text-transform: uppercase;
-  color: #d7dde8;
+  color: #f7faff;
 }
 
 .project-category {
   margin: 12px 0 0;
   font-size: 16px;
-  color: #6ea8ff;
+  color: #e2eeff;
 }
 
 /* ---------- Media ---------- */
@@ -70,7 +73,8 @@
 
 .project-media {
   position: relative;
-  border-radius: 8px;
+  border-radius: 16px;
+  box-shadow: 0 12px 54px #0005;
   overflow: hidden;
   background: #0d1016;
 }
@@ -168,7 +172,7 @@
 
 .project-gallery__thumb.is-active {
   opacity: 1;
-  border-color: #6ea8ff;
+  border-color: #e2eeff;
 }
 
 /* ---------- Body ---------- */
@@ -189,13 +193,14 @@
 .project-h2 {
   margin: 0 0 14px;
   font-family: "GTProelium", sans-serif;
-  font-size: 32px;
-  letter-spacing: 1px;
+  font-size: 44px;
+  text-transform: uppercase;
+  line-height: 1.15;
 }
 
 .project-desc {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.84);
 }
@@ -217,7 +222,7 @@
 }
 
 .project-check {
-  color: #6ea8ff;
+  color: #e2eeff;
 }
 
 .project-code {
@@ -236,9 +241,9 @@
 /* ---------- Sidebar ---------- */
 .project-side {
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  padding: 24px;
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  padding: 28px;
+  background: linear-gradient(155deg, #102455, #090f20);
 }
 
 .project-meta {
@@ -265,25 +270,46 @@
   gap: 8px;
 }
 
+.project-head .eyebrow {
+  font-size: 12px;
+  gap: 12px;
+}
 .project-download {
-  display: block;
-  text-align: center;
-  padding: 12px 20px;
   white-space: nowrap;
-  border-radius: 7px;
-  background: #ffffff;
-  color: #000000;
-  font:
-    14px/1.5 Inter2,
-    sans-serif;
-  font-size: 14px;
+}
+.project-meta dd:last-child {
+  margin: 0;
+}
+.next-project {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(62px, 7vw, 125px) var(--gutter);
+  color: white;
   text-decoration: none;
 }
-
-.project-download:hover {
-  background: rgba(255, 255, 255, 0.85);
+.next-project .wave-sky {
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
 }
-
+.next-name {
+  font:
+    clamp(38px, 11vw, 150px)/1.05 GTProelium,
+    sans-serif;
+  text-transform: uppercase;
+}
+.next-name span {
+  font:
+    0.75em/1 Inter,
+    sans-serif;
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform 0.3s;
+}
+.next-project:hover .next-name span {
+  transform: translateX(10%);
+}
 .project-missing {
   font-size: 32px;
   margin: 60px 0 20px;
@@ -298,5 +324,29 @@
   .project-body {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+}
+@media (max-width: 860px) {
+  .project-head {
+    margin: 32px 0 26px;
+    gap: 20px;
+  }
+  .project-title {
+    font-size: 13vw;
+  }
+  .project-head .eyebrow {
+    font-size: 10px;
+  }
+  .project-gallery__arrow--prev {
+    left: 6px;
+  }
+  .project-gallery__arrow--next {
+    right: 6px;
+  }
+  .project-media {
+    border-radius: 10px;
+  }
+  .project-gallery__thumb {
+    flex-basis: 73px;
   }
 }

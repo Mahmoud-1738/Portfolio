@@ -21,15 +21,7 @@
 :root {
   --gutter: clamp(18px, 4.2vw, 90px);
 
-  /* shared page tones + the blue→black hero gradient used across pages */
   --page-bg: #05070d;
-  --hero-grad: linear-gradient(
-    180deg,
-    #0039a2 0%,
-    #00276f 40%,
-    #05070d 70%,
-    #05070d 100%
-  );
 }
 
 html,

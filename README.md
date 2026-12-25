@@ -1,6 +1,6 @@
 # Mahmoud Suliman — Web developer portfolio
 
-React 19, React Router and Vite. The landing page uses a responsive SVG wave and animated type. GSAP handles section reveals. The Projects page loads its interactive phone separately on larger screens when motion is enabled.
+React 19, React Router and Vite. The landing page animates the SVG wave and headline. All pages reuse the blue gradient, wave pattern and typography. Motion is disabled for visitors who prefer reduced motion. GSAP handles section reveals. The Projects page loads its interactive phone separately on larger screens when motion is enabled.
 
 ## Run locally
 
@@ -30,4 +30,4 @@ Open the local URL printed by Vite. Run `npm run lint` and `npm run build` to ch
 
 ## Credits and performance
 
-[Phone model by TechFreak](https://sketchfab.com/3d-models/iphone-15-pro-max-black-b6a3fb1799024cfe80537dbc92dabfdf), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model was recompressed with Meshopt for local decoding. The Three.js chunk exceeds Vite’s default size warning threshold and is lazy-loaded only on the Projects route. Original project images remain available in the source tree. The website serves WebP versions from `src/assets/work/`.
+[Phone model by TechFreak](https://sketchfab.com/3d-models/iphone-15-pro-max-black-b6a3fb1799024cfe80537dbc92dabfdf), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model was recompressed with Meshopt for local decoding. It uses local studio lighting and renders on demand as visitors rotate it. A WebP render of the same model appears while loading, on small screens, when WebGL is unavailable and when reduced motion is enabled. The Three.js chunk exceeds Vite’s default size warning threshold and is lazy-loaded only on the Projects route. Original project images remain available in the source tree. The website serves WebP versions from `src/assets/work/`.

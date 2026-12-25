@@ -1,3 +1,4 @@
+import Waves from "../../components/Waves.jsx";
 import { useState, useRef } from "react";
 import Footer from "../../components/Footer.jsx";
 import { useReveal } from "../../hooks/useReveal.js";
@@ -44,12 +45,15 @@ function Contact() {
   };
 
   return (
-    <div className="contact-page" ref={pageRef}>
+    <div className="contact-page wave-stage" ref={pageRef}>
+      <Waves />
       <div className="contact-inner">
         {/* ---------- Left ---------- */}
         <div className="contact-left">
+          <p className="eyebrow">Contact</p>
           <h1 className="contact-big" data-reveal="left">
-            LET’S BUILD
+            LET’S <br />
+            BUILD
           </h1>
           <p className="contact-lead" data-reveal>
             I’m looking for an internship or part-time work in web development.
@@ -114,10 +118,16 @@ function Contact() {
 
           <button
             type="submit"
-            className="contact-form__submit"
+            className="contact-form__submit pill-link"
             disabled={status === "sending"}
           >
-            {status === "sending" ? "Sending..." : "Send message"}
+            {status === "sending" ? (
+              "Sending..."
+            ) : (
+              <>
+                Send message <span aria-hidden="true">↗</span>
+              </>
+            )}
           </button>
 
           {status === "sent" && (

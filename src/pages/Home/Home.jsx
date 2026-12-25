@@ -1,3 +1,4 @@
+import Waves from "../../components/Waves.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
@@ -25,40 +26,6 @@ function Arrow({ angle = 0 }) {
     </svg>
   );
 }
-
-// Interpolating the control points makes each fan converge into a single crest.
-const waves = (
-  <svg
-    className="waves"
-    viewBox="0 0 1440 800"
-    preserveAspectRatio="none"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="wave-ink">
-        <stop stopColor="#80c0ff" />
-        <stop offset=".23" stopColor="#377aff" />
-        <stop offset=".5" stopColor="#1c57fb" stopOpacity=".12" />
-        <stop offset=".8" stopColor="#679bff" />
-        <stop offset="1" stopColor="#96caff" />
-      </linearGradient>
-    </defs>
-    <g fill="none" stroke="url(#wave-ink)" strokeWidth=".85">
-      {Array.from({ length: 68 }, (_, i) => {
-        const t = i / 67;
-        return (
-          <path
-            key={i}
-            opacity={0.16 + 0.6 * (1 - t) ** 2}
-            d={`M-40 ${420 + 280 * t}
-              C${160 + 80 * t} ${682 - 40 * t} ${310 - 80 * t} ${680 - 550 * t} 725 ${406 + 30 * t}
-              S${1260 - 20 * t} ${40 + 125 * t} 1480 ${315 - 200 * t}`}
-          />
-        );
-      })}
-    </g>
-  </svg>
-);
 
 function Home() {
   const [index, setIndex] = useState(0);
@@ -113,7 +80,7 @@ function Home() {
 
   return (
     <div className="home">
-      {waves}
+      <Waves animated />
       <section
         className="home-stage"
         onTouchStart={(e) => {
@@ -129,7 +96,7 @@ function Home() {
           if (Math.abs(delta) > 40) stepBy(Math.sign(delta));
         }}
       >
-        <h1 className="home-role">
+        <h1 className="eyebrow home-role">
           <span className="sr-only">Mahmoud Suliman, </span>Web Developer
         </h1>
         <Link className="home-destination" to={current.path}>

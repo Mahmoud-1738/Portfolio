@@ -2,17 +2,17 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  background:
-    radial-gradient(ellipse at 9% 40%, #185fe5, transparent 56%),
-    radial-gradient(ellipse at 90% 60%, #002482, transparent 43%),
-    linear-gradient(#001e66, #05070d 90%);
 }
-
+.contact-page .wave-sky svg {
+  opacity: 0.78;
+  transform: translateY(-7%);
+}
 .contact-email {
   display: inline-block;
   margin-top: 20px;
   color: white;
-  text-underline-offset: 5px;
+  text-underline-offset: 7px;
+  text-decoration-color: #9bbaff;
 }
 .contact-form label {
   font-size: 14px;
@@ -28,11 +28,11 @@
   z-index: 1;
   flex: 1;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1400px;
   margin: 0 auto;
   box-sizing: border-box;
   display: grid;
-  padding: 128px var(--gutter) 54px;
+  padding: clamp(125px, 10vw, 170px) var(--gutter) 65px;
   grid-template-columns: 1fr minmax(410px, 48%);
   gap: 5vw;
   align-items: center;
@@ -40,18 +40,18 @@
 
 /* ---------- Left ---------- */
 .contact-big {
-  margin: 0 0 28px;
+  margin: 30px 0 26px;
   font-family: "GTProelium", sans-serif;
-  font-size: clamp(60px, 8.5vw, 114px);
-  line-height: 0.9;
+  font-size: clamp(122px, min(14vw, 22vh), 205px);
+  line-height: 1.02;
   letter-spacing: 1px;
-  color: #d7dde8;
+  color: #f7faff;
 }
 
 .contact-lead {
   margin: 0;
   max-width: 400px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.95);
@@ -59,10 +59,12 @@
 
 /* ---------- Form ---------- */
 .contact-form {
-  background: #0b0c10;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 30px;
+  background: linear-gradient(145deg, #18377bbd, #050b21df 61%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 30px 60px #01082366;
+  border: 1px solid #b2d8ff52;
+  border-radius: 24px;
+  padding: clamp(26px, 3vw, 46px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -70,7 +72,10 @@
 
 .contact-form__title {
   margin: 0 0 8px;
-  font-size: 22px;
+  font:
+    44px/1 GTProelium,
+    sans-serif;
+  text-transform: uppercase;
   font-weight: 400;
 }
 
@@ -84,9 +89,9 @@
 .contact-form textarea {
   width: 100%;
   box-sizing: border-box;
-  background: #050507;
+  background: #020b243d;
   border: 1px solid rgba(255, 255, 255, 0.23);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 14px;
   color: #ffffff;
   font-family: "Inter", sans-serif;
@@ -111,22 +116,9 @@
 
 .contact-form__submit {
   margin-top: 8px;
-  padding: 15px;
-  border: none;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #000000;
-  font-family: "Inter", sans-serif;
-  font-size: 15px;
-  font-weight: 400;
+  width: 100%;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
-
-.contact-form__submit:hover {
-  background: rgba(255, 255, 255, 0.85);
-}
-
 .contact-form__submit:disabled {
   opacity: 0.6;
   cursor: default;
@@ -154,7 +146,14 @@
     padding: 160px var(--gutter) 52px;
   }
   .contact-big {
-    font-size: clamp(48px, 16vw, 90px);
+    font-size: min(20vw, 120px);
+    margin-block: 24px 18px;
+  }
+  .contact-page .wave-sky {
+    height: min(80%, 860px);
+  }
+  .contact-big br {
+    display: none;
   }
   .contact-form {
     padding: 22px;

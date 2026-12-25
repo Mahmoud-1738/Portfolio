@@ -6,32 +6,61 @@
 }
 
 /* ---------- Hero ---------- */
-.projects-hero {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: 125px var(--gutter) 42px;
-  min-height: 180px;
-  background:
-    radial-gradient(ellipse at 63% 10%, #104ccc, transparent 70%),
-    var(--hero-grad);
-  overflow: hidden;
-}
 
+.projects-hero {
+  padding: clamp(86px, 10vh, 128px) var(--gutter) 12px;
+}
+.projects-composition {
+  display: grid;
+  grid-template-columns: 64% 36%;
+  max-width: 1540px;
+  margin: auto;
+  align-items: center;
+}
+.projects-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 2.4vw, 40px);
+  padding-block: 35px;
+}
 .projects-big {
   margin: 0;
+  padding-top: 0.055em;
   font:
-    min(15vw, 26vh)/1 GTProelium,
+    min(15vw, 252px)/1 GTProelium,
     sans-serif;
-  color: #f5f8ff;
+  color: #f7faff;
 }
-
+.projects-intro a span {
+  font-size: 20px;
+  line-height: 1;
+}
 .projects-phone-slot {
+  position: relative;
+  height: clamp(365px, 34vw, 580px);
+  background: radial-gradient(closest-side, #9ad1ff55, transparent);
+}
+.turntable,
+.phone-preview {
   position: absolute;
-  right: 4%;
-  top: 78px;
-  bottom: 10px;
-  width: 23%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.turntable {
+  cursor: grab;
+  opacity: 0;
+}
+.turntable:active {
+  cursor: grabbing;
+}
+.turntable.ready {
+  opacity: 1;
+}
+.projects-phone-slot:has(.ready) .phone-preview {
+  visibility: hidden;
 }
 .phone-credit {
   text-align: center;
@@ -74,9 +103,9 @@
   height: 38px;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 7px;
+  border-radius: 32px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.45);
+  color: #b1c2dd;
   cursor: pointer;
   transition:
     color 0.2s ease,
@@ -89,9 +118,9 @@
 }
 
 .view-btn.is-active {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.08);
+  color: #030e26;
+  border-color: white;
+  background: white;
 }
 
 /* Right side of the toolbar: search + filter buttons */
@@ -107,7 +136,7 @@
   gap: 8px;
   padding: 8px 14px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 7px;
+  border-radius: 32px;
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.5);
 }
@@ -132,7 +161,7 @@
   gap: 8px;
   padding: 8px 18px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 7px;
+  border-radius: 32px;
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.85);
   font-family: "Inter", sans-serif;
@@ -281,15 +310,29 @@ select.filter-btn {
     flex-wrap: wrap;
     gap: 12px;
   }
-  .projects-phone-slot {
-    display: none;
-  }
+
   .projects-hero {
-    padding: 155px 0 8px;
-    min-height: 100px;
+    padding-top: 135px;
+  }
+  .projects-phone-slot {
+    height: 40vw;
+  }
+  .projects-intro {
+    gap: 18px;
+    padding-block: 22px;
   }
   .projects-big {
-    font-size: 24vw;
+    font-size: 15.5vw;
+  }
+  .projects-intro .eyebrow {
+    font-size: clamp(9px, 1.5vw, 12px);
+    letter-spacing: 0.18em;
+    gap: 8px;
+  }
+  .projects-intro .pill-link {
+    font-size: 12px;
+    padding: 9px 16px;
+    gap: 10px;
   }
   .projects-list--grid {
     gap: 32px 18px;
@@ -333,5 +376,50 @@ select.filter-btn {
   }
   .filter-btn {
     padding: 10px 12px;
+  }
+}
+
+.projects-toolbar {
+  scroll-margin-top: 12px;
+}
+.work-cover {
+  border-radius: 16px;
+  box-shadow: 0 12px 40px #0004;
+}
+.work-head h2 span {
+  transition: transform 0.25s;
+}
+.work:hover h2 span {
+  transform: translate(3px, -3px);
+}
+@media (max-width: 550px) {
+  .projects-phone-slot {
+    height: 49vw;
+  }
+  .projects-intro .eyebrow::before,
+  .projects-intro .eyebrow::after {
+    width: 9px;
+    height: 9px;
+  }
+  .projects-hero {
+    padding-inline: 8px;
+  }
+  .projects-intro .pill-link {
+    padding: 8px 13px;
+  }
+  .projects-big {
+    font-size: 16.5vw;
+  }
+  .projects-toolbar {
+    padding-block: 14px;
+  }
+  .view-toggle {
+    gap: 10px;
+  }
+}
+@media (max-width: 860px) {
+  .projects-hero .wave-sky svg {
+    top: 14%;
+    height: 86%;
   }
 }

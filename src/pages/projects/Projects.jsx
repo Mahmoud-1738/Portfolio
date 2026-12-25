@@ -1,3 +1,5 @@
+import Waves from "../../components/Waves.jsx";
+import phonePreview from "../../assets/phone-preview.webp";
 import { lazy, useState, useSyncExternalStore, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { PROJECTS } from "../../data/projects.js";
@@ -46,19 +48,29 @@ function Projects() {
 
   return (
     <div className="projects-page">
-      <section className="projects-hero">
-        <h1 className="projects-big">PROJECTS</h1>
-        {showPhone && (
-          <div className="projects-phone-slot" aria-hidden="true">
-            <Suspense fallback={null}>
-              <Phone />
-            </Suspense>
+      <section className="projects-hero wave-stage">
+        <Waves />
+        <div className="projects-composition">
+          <div className="projects-intro">
+            <p className="eyebrow">Selected work</p>
+            <h1 className="projects-big">PROJECTS</h1>
+            <a className="pill-link" href="#work">
+              Browse work <span aria-hidden="true">↓</span>
+            </a>
           </div>
-        )}
+          <div className="projects-phone-slot" aria-hidden="true">
+            <img className="phone-preview" alt="" src={phonePreview} />
+            {showPhone && (
+              <Suspense fallback={null}>
+                <Phone />
+              </Suspense>
+            )}
+          </div>
+        </div>
       </section>
 
       {/* ---------- Toolbar ---------- */}
-      <div className="projects-toolbar">
+      <div id="work" className="projects-toolbar">
         <div className="view-toggle">
           <span className="view-toggle__label">View</span>
 
@@ -271,15 +283,13 @@ function Projects() {
           </div>
         )}
       </section>
-      {showPhone && (
-        <p className="phone-credit">
-          <a href="https://sketchfab.com/3d-models/iphone-15-pro-max-black-b6a3fb1799024cfe80537dbc92dabfdf">
-            Phone model by TechFreak
-          </a>
-          {" · "}Compressed for web ·{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        </p>
-      )}
+      <p className="phone-credit">
+        <a href="https://sketchfab.com/3d-models/iphone-15-pro-max-black-b6a3fb1799024cfe80537dbc92dabfdf">
+          Phone model by TechFreak
+        </a>
+        {" · "}Compressed for web ·{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      </p>
       <Footer />
     </div>
   );

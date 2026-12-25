@@ -1,3 +1,4 @@
+import Waves from "../../components/Waves.jsx";
 import { Link } from "react-router-dom";
 import { useRef } from "react";
 import Footer from "../../components/Footer.jsx";
@@ -253,19 +254,31 @@ function About() {
   return (
     <div className="about-page" ref={pageRef}>
       {/* ---------- Hero ---------- */}
-      <section className="about-hero">
-        <h1 className="about-big" data-reveal="zoom">
-          MAHMOUD
-        </h1>
-        <p className="about-hero__sub" data-reveal>
-          I’m Mahmoud Suliman, a web developer studying Creative Software
-          Development at Grafisch Lyceum Utrecht. I’m looking for an internship
-          or part-time role.
-        </p>
+      <section className="about-hero wave-stage">
+        <Waves />
+        <div className="about-profile">
+          <div className="about-copy">
+            <p className="eyebrow">About me</p>
+            <h1 className="about-big" data-reveal="zoom">
+              MAHMOUD
+            </h1>
+            <p className="about-hero__sub" data-reveal>
+              I’m Mahmoud Suliman, a web developer studying Creative Software
+              Development at Grafisch Lyceum Utrecht. I’m looking for an
+              internship or part-time role.
+            </p>
+            <Link to="/contact" className="pill-link">
+              Get in touch <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className="about-portrait" data-reveal="zoom">
+            <img src={myPhoto} alt="Mahmoud Suliman by the water at night" />
+          </div>
+        </div>
       </section>
       <section className="about-intro">
         <h2 className="about-intro__label" data-reveal="left">
-          About me
+          My approach
         </h2>
         <div className="about-intro__col" data-reveal>
           <p>
@@ -371,14 +384,8 @@ function About() {
 
       {/* ---------- CTA band ---------- */}
       <section className="about-cta">
-        <div className="about-cta__card">
-          {/* photo imported from src/assets so Vite bundles it */}
-          <div
-            className="about-cta__img"
-            style={{ backgroundImage: `url(${myPhoto})` }}
-            role="img"
-            aria-label="Photo of Mahmoud"
-          ></div>
+        <div className="about-cta__card wave-stage">
+          <Waves />
           <div className="about-cta__body">
             <span className="about-cta__logo" data-reveal="left">
               WORK WITH ME
@@ -388,7 +395,7 @@ function About() {
               by side. I’d like to keep building web apps while learning more
               about visual effects and game art.
             </p>
-            <Link className="about-contact" to="/contact">
+            <Link className="about-contact pill-link" to="/contact">
               Get in touch ↗
             </Link>
           </div>

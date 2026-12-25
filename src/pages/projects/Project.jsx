@@ -1,6 +1,7 @@
+import Waves from "../../components/Waves.jsx";
 import { useCallback, useRef, useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getProject } from "../../data/projects.js";
+import { PROJECTS, getProject } from "../../data/projects.js";
 import { useReveal } from "../../hooks/useReveal.js";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import Footer from "../../components/Footer.jsx";
@@ -83,6 +84,7 @@ function Project() {
   const { id } = useParams();
   const project = getProject(id);
   const pageRef = useRef(null);
+  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
   usePageMeta(
     project ? project.name : "Project",
@@ -92,7 +94,8 @@ function Project() {
 
   if (!project) {
     return (
-      <div className="project-page" ref={pageRef}>
+      <div className="project-page wave-stage" ref={pageRef}>
+        <Waves />
         <div className="project-inner">
           <p className="project-missing" data-reveal>
             Project not found.
@@ -107,15 +110,18 @@ function Project() {
   }
 
   return (
-    <div className="project-page" ref={pageRef}>
+    <div className="project-page wave-stage" ref={pageRef}>
+      <Waves />
       <div className="project-inner">
         <Link className="project-back" to="/projects" data-reveal="left">
           ← Back to projects
         </Link>
 
-        {/* ---------- Title ---------- */}
         <header className="project-head">
           <div>
+            <p className="eyebrow">
+              {project.teamType} · {project.year}
+            </p>
             <h1 className="project-title" data-reveal="zoom">
               {project.name}
             </h1>
@@ -125,7 +131,7 @@ function Project() {
           </div>
           {(project.live || project.repository) && (
             <a
-              className="project-download"
+              className="project-download pill-link"
               href={project.live || project.repository}
               target="_blank"
               rel="noreferrer"
@@ -208,6 +214,13 @@ function Project() {
         </div>
       </div>
 
+      <Link className="next-project wave-stage" to={`/projects/${next.id}`}>
+        <Waves />
+        <span className="eyebrow">Next project</span>
+        <span className="next-name">
+          {next.name} <span aria-hidden="true">→</span>
+        </span>
+      </Link>
       <Footer />
     </div>
   );

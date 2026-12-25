@@ -1,0 +1,232 @@
+.rates-hero {
+  padding: clamp(150px, 12vw, 200px) var(--gutter) clamp(72px, 7vw, 118px);
+}
+.rates-heading,
+.rates-content {
+  max-width: 1320px;
+  margin: auto;
+}
+.rates-heading {
+  display: grid;
+  grid-template-columns: 58% 1fr;
+  gap: 4%;
+  align-items: center;
+}
+.rates-heading h1 {
+  font:
+    min(15vw, 218px)/0.95 GTProelium,
+    sans-serif;
+  text-transform: uppercase;
+  margin: 30px 0 0;
+}
+.rates-lead {
+  max-width: 420px;
+  line-height: 1.65;
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+.rates-lead p {
+  margin: 0 0 26px;
+  text-wrap: pretty;
+}
+.rates-content {
+  padding: 0 var(--gutter);
+}
+.rates-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: #c5d6ef;
+  font-size: 13px;
+}
+.rates-labels h2 {
+  font: inherit;
+  margin: 0;
+}
+.rates-labels span {
+  padding-right: clamp(58px, 6.5vw, 99px);
+}
+.rate {
+  display: grid;
+  align-items: center;
+  gap: clamp(16px, 3vw, 50px);
+  grid-template-columns: 36px 1.15fr 1.3fr minmax(128px, auto) 44px;
+  padding: 32px 0;
+  border-top: 1px solid #ffffff2e;
+  color: white;
+  text-decoration: none;
+}
+.rate:last-of-type {
+  border-bottom: 1px solid #ffffff2e;
+}
+.rate svg {
+  color: #8fbbff;
+}
+.rate h3,
+.rates-end h2,
+.reviews h2 {
+  margin: 0;
+  font:
+    clamp(32px, 3.55vw, 52px)/1.08 GTProelium,
+    sans-serif;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+.rate-detail,
+.rates-note {
+  color: #c3cee2;
+  line-height: 1.6;
+  font-size: 15px;
+}
+.rate-price {
+  font-size: clamp(21px, 1.8vw, 28px);
+  text-align: right;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+.rate-price small {
+  font-size: 14px;
+  letter-spacing: normal;
+  color: #c3cee2;
+}
+.rate-arrow {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  font-size: 21px;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.rate:is(:hover, :focus-visible) .rate-arrow {
+  background: white;
+  color: #0c1a34;
+}
+.rate:is(:hover, :focus-visible) h3 {
+  color: #93bbff;
+}
+.rates-note {
+  max-width: 68ch;
+  margin: 26px 0 0;
+  font-size: 14px;
+}
+.rates-end {
+  padding: clamp(48px, 7vw, 96px) 0;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.rates-end div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.rates-end a:first-child {
+  color: #dce9ff;
+  text-underline-offset: 5px;
+  font-size: 14px;
+}
+.reviews {
+  margin-top: 72px;
+}
+.reviews figure {
+  margin: 24px 0;
+  padding-left: 28px;
+  border-left: 2px solid #609bff;
+}
+.reviews blockquote {
+  margin: 0 0 12px;
+  max-width: 55ch;
+  font-size: 20px;
+}
+@media (max-width: 950px) {
+  .rate {
+    grid-template-columns: 32px 1fr auto 44px;
+    gap: 8px 18px;
+  }
+  .rate-detail {
+    grid-column: 2/3;
+  }
+  .rate svg,
+  .rate-price,
+  .rate-arrow {
+    grid-row: 1/3;
+  }
+  .rate svg {
+    grid-column: 1;
+  }
+  .rate-price {
+    grid-column: 3;
+  }
+  .rate-arrow {
+    grid-column: 4;
+  }
+  .rates-heading {
+    grid-template-columns: 52% 1fr;
+  }
+  .rates-heading h1 {
+    font-size: 13vw;
+  }
+}
+@media (max-width: 720px) {
+  .rates-hero {
+    padding-block: 170px 62px;
+  }
+  .rates-heading {
+    display: block;
+    text-align: center;
+  }
+  .rates-heading .eyebrow {
+    justify-content: center;
+  }
+  .rates-heading h1 {
+    font-size: 23vw;
+    margin: 22px 0;
+  }
+  .rates-lead {
+    margin: auto;
+  }
+  .rate {
+    grid-template-columns: 1fr auto 32px;
+    gap: 10px 12px;
+    padding: 24px 0;
+  }
+  .rate h3 {
+    font-size: clamp(26px, 7vw, 38px);
+  }
+  .rate-detail {
+    grid-column: 1/-1;
+    font-size: 14px;
+  }
+  .rate svg {
+    display: none;
+  }
+  .rate-price {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 18px;
+  }
+  .rate-price small {
+    font-size: 12px;
+  }
+  .rate-arrow {
+    grid-column: 3;
+    grid-row: 1;
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+  .rates-labels span {
+    padding-right: 44px;
+  }
+  .rates-end div {
+    gap: 16px;
+  }
+}

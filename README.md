@@ -13,6 +13,13 @@ npm run dev
 
 Open the local URL printed by Vite. Run `npm run lint` and `npm run build` to check the source. Run `npm run preview` to serve the production build in `dist/`. The provided Vercel and Netlify rewrites support direct entry to project routes.
 
+## Freelance work and languages
+
+- English pages keep their existing URLs. Add `/nl` before the path to open a Dutch page. The header language switch preserves the current page and query string. Use the internal [Link and NavLink components](src/components/Link.jsx) with paths starting with `/`.
+- Edit [services.js](src/data/services.js) for prices, units and copy in both languages. Keep service IDs stable so saved links such as `/nl/contact?service=shop` still work. Add client-approved quotes to `testimonials` with `author`, `en` and `nl`. An empty list hides that section.
+- The contact form uses the same service list. Career and general enquiries skip the budget field. Test `/contact?service=career` for recruitment. The email subject reflects the topic.
+- Keep Dutch [project descriptions and captions](src/data/projects.nl.js) keyed by the corresponding English project ID. The original screenshots and CV are shared across languages.
+
 ## Content
 
 - Edit [project entries](src/data/projects.js) to change the order, copy, stack, team type and external links. Each project needs a unique route ID, at least one image and a matching caption for each image. Use `live` for a website and `repository` for GitHub.

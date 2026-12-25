@@ -1,13 +1,16 @@
 import Waves from "../../components/Waves.jsx";
 import { useCallback, useRef, useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
-import { PROJECTS, getProject } from "../../data/projects.js";
+import { useParams } from "react-router-dom";
+import { Link } from "../../components/Link.jsx";
+import { useLanguage } from "../../hooks/useLanguage.js";
+import { getProjects } from "../../data/projects.js";
 import { useReveal } from "../../hooks/useReveal.js";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import Footer from "../../components/Footer.jsx";
 import "./Project.css";
 
 function Gallery({ images, name, captions }) {
+  const { t } = useLanguage();
   const [active, setActive] = useState(0);
 
   const go = useCallback(
@@ -39,7 +42,7 @@ function Gallery({ images, name, captions }) {
               type="button"
               className="project-gallery__arrow project-gallery__arrow--prev"
               onClick={() => go(-1)}
-              aria-label="Previous photo"
+              aria-label={t("Previous photo", "Vorige foto")}
             >
               ‹
             </button>
@@ -47,7 +50,7 @@ function Gallery({ images, name, captions }) {
               type="button"
               className="project-gallery__arrow project-gallery__arrow--next"
               onClick={() => go(1)}
-              aria-label="Next photo"
+              aria-label={t("Next photo", "Volgende foto")}
             >
               ›
             </button>
@@ -68,7 +71,7 @@ function Gallery({ images, name, captions }) {
                 "project-gallery__thumb" + (i === active ? " is-active" : "")
               }
               onClick={() => setActive(i)}
-              aria-label={`Show ${captions[i]}`}
+              aria-label={t("Show ", "Toon ") + captions[i]}
               aria-current={i === active}
             >
               <img src={src} alt="" aria-hidden="true" />
@@ -82,13 +85,19 @@ function Gallery({ images, name, captions }) {
 
 function Project() {
   const { id } = useParams();
-  const project = getProject(id);
+  const { lang, t } = useLanguage();
+  const projects = getProjects(lang);
+  const project = projects.find((p) => p.id === id);
+  const teamType =
+    project?.teamType === "Team project"
+      ? t("Team project", "Teamproject")
+      : t("Solo project", "Soloproject");
   const pageRef = useRef(null);
-  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   usePageMeta(
     project ? project.name : "Project",
-    project ? project.description : "Project details.",
+    project ? project.description : t("Project details.", "Projectinformatie."),
   );
   useReveal(pageRef, [id]);
 
@@ -98,10 +107,10 @@ function Project() {
         <Waves />
         <div className="project-inner">
           <p className="project-missing" data-reveal>
-            Project not found.
+            {t("Project not found.", "Project niet gevonden.")}
           </p>
           <Link className="project-back" to="/projects">
-            ← Back to projects
+            {t("← Back to projects", "← Terug naar projecten")}
           </Link>
         </div>
         <Footer />
@@ -114,13 +123,13 @@ function Project() {
       <Waves />
       <div className="project-inner">
         <Link className="project-back" to="/projects" data-reveal="left">
-          ← Back to projects
+          {t("← Back to projects", "← Terug naar projecten")}
         </Link>
 
         <header className="project-head">
           <div>
             <p className="eyebrow">
-              {project.teamType} · {project.year}
+              {teamType} · {project.year}
             </p>
             <h1 className="project-title" data-reveal="zoom">
               {project.name}
@@ -136,7 +145,9 @@ function Project() {
               target="_blank"
               rel="noreferrer"
             >
-              {project.live ? "Visit website ↗" : "View on GitHub ↗"}
+              {project.live
+                ? t("Visit website ↗", "Bezoek website ↗")
+                : t("View on GitHub ↗", "Bekijk op GitHub ↗")}
             </a>
           )}
         </header>
@@ -155,13 +166,13 @@ function Project() {
         <div className="project-body">
           <div className="project-main">
             <section data-reveal>
-              <h2 className="project-h2">Overview</h2>
+              <h2 className="project-h2">{t("Overview", "Overzicht")}</h2>
               <p className="project-desc">{project.description}</p>
             </section>
 
             {project.highlights?.length > 0 && (
               <section data-reveal>
-                <h2 className="project-h2">Highlights</h2>
+                <h2 className="project-h2">{t("Highlights", "Kenmerken")}</h2>
                 <ul className="project-highlights">
                   {project.highlights.map((h) => (
                     <li key={h}>
@@ -175,7 +186,7 @@ function Project() {
 
             {project.role && (
               <section data-reveal>
-                <h2 className="project-h2">My role</h2>
+                <h2 className="project-h2">{t("My role", "Mijn rol")}</h2>
                 <p className="project-desc">{project.role}</p>
               </section>
             )}
@@ -193,13 +204,13 @@ function Project() {
           {/* ---------- Sidebar ---------- */}
           <aside className="project-side" data-reveal="right">
             <dl className="project-meta">
-              <dt>Year</dt>
+              <dt>{t("Year", "Jaar")}</dt>
               <dd>{project.date || project.year}</dd>
 
               <dt>Type</dt>
-              <dd>{project.teamType}</dd>
+              <dd>{teamType}</dd>
 
-              <dt>Stack</dt>
+              <dt>{t("Stack", "Technieken")}</dt>
               <dd>
                 <div className="project-tags">
                   {project.services.map((s) => (
@@ -210,13 +221,19 @@ function Project() {
                 </div>
               </dd>
             </dl>
+            <Link
+              className="pill-link project-enquiry"
+              to="/contact?service=project"
+            >
+              {t("Start a project", "Start een project")} ↗
+            </Link>
           </aside>
         </div>
       </div>
 
       <Link className="next-project wave-stage" to={`/projects/${next.id}`}>
         <Waves />
-        <span className="eyebrow">Next project</span>
+        <span className="eyebrow">{t("Next project", "Volgend project")}</span>
         <span className="next-name">
           {next.name} <span aria-hidden="true">→</span>
         </span>

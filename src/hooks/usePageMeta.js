@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLanguage } from "./useLanguage.js";
 
 const SITE = "Mahmoud Suliman";
 
@@ -6,8 +7,11 @@ const SITE = "Mahmoud Suliman";
  * Sets the document <title> and meta description for the current page.
  */
 export function usePageMeta(title, description) {
+  const { lang } = useLanguage();
   useEffect(() => {
-    document.title = title ? `${title} — ${SITE}` : `${SITE} — Web Developer`;
+    document.title = title
+      ? `${title} — ${SITE}`
+      : `${SITE} — ${lang === "nl" ? "Webdeveloper" : "Web Developer"}`;
 
     if (description) {
       let tag = document.querySelector('meta[name="description"]');
@@ -18,5 +22,11 @@ export function usePageMeta(title, description) {
       }
       tag.setAttribute("content", description);
     }
-  }, [title, description]);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", document.title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", description);
+  }, [title, description, lang]);
 }

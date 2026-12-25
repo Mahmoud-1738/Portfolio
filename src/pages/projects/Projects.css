@@ -423,3 +423,12 @@ select.filter-btn {
     height: 86%;
   }
 }
+
+.projects-big:lang(nl) {
+  font-size: min(13.6vw, 230px);
+}
+@media (max-width: 860px) {
+  .projects-big:lang(nl) {
+    font-size: 14vw;
+  }
+}

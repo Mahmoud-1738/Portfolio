@@ -1,3 +1,4 @@
+import { dutchProjects } from "./projects.nl.js";
 // Single source of truth for projects — used by the list page and detail page.
 // Import images so Vite bundles them and gives valid URLs at runtime.
 import annexBiosImg from "../assets/work/AnnexBios.webp";
@@ -19,7 +20,7 @@ import ejhHome from "../assets/work/ejh-home.webp";
 import ejhShop from "../assets/work/ejh-shop.webp";
 import ejhGallery from "../assets/work/ejh-gallery.webp";
 
-export const PROJECTS = [
+const PROJECTS = [
   {
     id: "ejh-photography",
     name: "EJH Photography",
@@ -134,4 +135,10 @@ export const PROJECTS = [
   },
 ];
 
-export const getProject = (id) => PROJECTS.find((project) => project.id === id);
+const PROJECTS_NL = PROJECTS.map((project) => ({
+  ...project,
+  ...dutchProjects[project.id],
+}));
+export function getProjects(lang) {
+  return lang === "nl" ? PROJECTS_NL : PROJECTS;
+}

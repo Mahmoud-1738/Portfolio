@@ -350,3 +350,8 @@
     flex-basis: 73px;
   }
 }
+.project-enquiry {
+  margin-top: 24px;
+  box-sizing: border-box;
+  max-width: 100%;
+}

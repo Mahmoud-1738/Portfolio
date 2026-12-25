@@ -1,15 +1,37 @@
 import Waves from "../../components/Waves.jsx";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../../components/Link.jsx";
+import { useLanguage } from "../../hooks/useLanguage.js";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import Footer from "../../components/Footer.jsx";
 import "./Home.css";
 
 const slides = [
-  { title: "Portfolio", path: "/projects", action: "View projects" },
-  { title: "Projects", path: "/projects", action: "Explore my work" },
-  { title: "About", path: "/about", action: "Get to know me" },
-  { title: "Contact", path: "/contact", action: "Get in touch" },
+  {
+    title: ["Portfolio", "Portfolio"],
+    path: "/projects",
+    action: ["View projects", "Bekijk werk"],
+  },
+  {
+    title: ["Projects", "Projecten"],
+    path: "/projects",
+    action: ["Explore my work", "Bekijk projecten"],
+  },
+  {
+    title: ["Services", "Diensten"],
+    path: "/services",
+    action: ["See pricing", "Bekijk tarieven"],
+  },
+  {
+    title: ["About", "Over mij"],
+    path: "/about",
+    action: ["Get to know me", "Maak kennis"],
+  },
+  {
+    title: ["Contact", "Contact"],
+    path: "/contact",
+    action: ["Get in touch", "Neem contact op"],
+  },
 ];
 
 function Arrow({ angle = 0 }) {
@@ -31,10 +53,18 @@ function Home() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchY = useRef(null);
+  const { t } = useLanguage();
   const current = slides[index];
+  const title = t(...current.title);
+  const motionLabel = paused
+    ? t("Play background animation", "Achtergrondanimatie afspelen")
+    : t("Pause background animation", "Achtergrondanimatie pauzeren");
   usePageMeta(
     "",
-    "Mahmoud Suliman, a web developer studying in Utrecht. Explore my apps, websites and interactive projects.",
+    t(
+      "Mahmoud Suliman, freelance web developer in Utrecht. Explore my projects, services and rates. I’m also open to internships and part-time roles.",
+      "Mahmoud Suliman, freelance webdeveloper in Utrecht. Bekijk mijn projecten, diensten en tarieven. Ik sta ook open voor een stage of bijbaan.",
+    ),
   );
 
   useEffect(() => {
@@ -98,25 +128,38 @@ function Home() {
         }}
       >
         <h1 className="eyebrow home-role">
-          <span className="sr-only">Mahmoud Suliman, </span>Web Developer
+          <span className="sr-only">Mahmoud Suliman, </span>
+          {t("Web Developer", "Webdeveloper")}
         </h1>
-        <Link className="home-destination" to={current.path}>
-          <span
-            className="home-word"
-            key={index}
-            role="img"
-            aria-label={current.title}
+        <div className="home-destination">
+          <Link
+            to={current.path}
+            className="home-title-link"
+            aria-label={title}
           >
-            {[...current.title].map((letter, n) => (
-              <span key={n} style={{ animationDelay: n * 24 + "ms" }}>
-                {letter}
-              </span>
-            ))}
-          </span>
-          <span className="home-action">
-            {current.action} <Arrow angle={-45} />
-          </span>
-        </Link>
+            <span className="home-word" key={index}>
+              {[...title].map((letter, n) => (
+                <span key={n} style={{ animationDelay: n * 24 + "ms" }}>
+                  {letter === " " ? "\u00a0" : letter}
+                </span>
+              ))}
+            </span>
+          </Link>
+          <div className="home-actions">
+            <Link className="pill-link" to={current.path}>
+              {t(...current.action)} <Arrow angle={-45} />
+            </Link>
+            {index === 0 && (
+              <Link
+                className="pill-link start-link"
+                to="/contact?service=project"
+              >
+                {t("Start a project", "Start een project")}{" "}
+                <Arrow angle={-45} />
+              </Link>
+            )}
+          </div>
+        </div>
       </section>
       <div className="slide-controls">
         <div className="explore-hint">
@@ -131,18 +174,14 @@ function Home() {
             <rect x="1" y="1" width="15" height="22" rx="7.5" />
             <path d="M8.5 6v5" strokeWidth="1.5" />
           </svg>
-          <span>Scroll to explore</span>
-          <span>Swipe to explore</span>
+          <span>{t("Scroll to explore", "Scroll verder")}</span>
+          <span>{t("Swipe to explore", "Swipe verder")}</span>
         </div>
         <button
           type="button"
           className="motion-toggle"
-          aria-label={
-            paused ? "Play background animation" : "Pause background animation"
-          }
-          title={
-            paused ? "Play background animation" : "Pause background animation"
-          }
+          aria-label={motionLabel}
+          title={motionLabel}
           onClick={() => setPaused((value) => !value)}
         >
           <svg
@@ -163,13 +202,19 @@ function Home() {
         </button>
         <div className="slide-select">
           <span aria-live="polite" aria-atomic="true">
-            <span className="sr-only">{current.title} </span>0{index + 1}{" "}
+            <span className="sr-only">{title} </span>0{index + 1}{" "}
             <span className="slide-total">/ 0{slides.length}</span>
           </span>
-          <button onClick={() => stepBy(-1)} aria-label="Previous slide">
+          <button
+            onClick={() => stepBy(-1)}
+            aria-label={t("Previous slide", "Vorige dia")}
+          >
             <Arrow angle={180} />
           </button>
-          <button onClick={() => stepBy(1)} aria-label="Next slide">
+          <button
+            onClick={() => stepBy(1)}
+            aria-label={t("Next slide", "Volgende dia")}
+          >
             <Arrow />
           </button>
         </div>
@@ -177,8 +222,8 @@ function Home() {
       <div className="slide-progress">
         {slides.map(({ title }, i) => (
           <button
-            key={title}
-            aria-label={`Show ${title}`}
+            key={title[0]}
+            aria-label={t("Show ", "Toon ") + t(...title)}
             aria-pressed={i === index}
             onClick={() => setIndex(i)}
           />

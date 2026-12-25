@@ -1,8 +1,9 @@
 import Waves from "../../components/Waves.jsx";
 import phonePreview from "../../assets/phone-preview.webp";
 import { lazy, useState, useSyncExternalStore, Suspense } from "react";
-import { Link } from "react-router-dom";
-import { PROJECTS } from "../../data/projects.js";
+import { Link } from "../../components/Link.jsx";
+import { useLanguage } from "../../hooks/useLanguage.js";
+import { getProjects } from "../../data/projects.js";
 import Footer from "../../components/Footer.jsx";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
 import "./Projects.css";
@@ -22,17 +23,26 @@ function Projects() {
   const [sortDesc, setSortDesc] = useState(true);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("");
-  usePageMeta("Projects", "Selected work and projects by Mahmoud.");
+  const { lang, t } = useLanguage();
+  usePageMeta(
+    t("Projects", "Projecten"),
+    t(
+      "Selected work and projects by Mahmoud.",
+      "Een selectie van het werk van Mahmoud.",
+    ),
+  );
 
   const q = query.trim().toLowerCase();
-  const projects = PROJECTS.filter(
-    (p) =>
-      (!q ||
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.services.some((s) => s.toLowerCase().includes(q))) &&
-      (!type || type === p.teamType),
-  ).sort((a, b) => (sortDesc ? b.year - a.year : a.year - b.year));
+  const projects = getProjects(lang)
+    .filter(
+      (p) =>
+        (!q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.services.some((s) => s.toLowerCase().includes(q))) &&
+        (!type || type === p.teamType),
+    )
+    .sort((a, b) => (sortDesc ? b.year - a.year : a.year - b.year));
 
   const services = (p) =>
     p.services.map((s) => (
@@ -52,10 +62,11 @@ function Projects() {
         <Waves />
         <div className="projects-composition">
           <div className="projects-intro">
-            <p className="eyebrow">Selected work</p>
-            <h1 className="projects-big">PROJECTS</h1>
+            <p className="eyebrow">{t("Selected work", "Uitgelicht werk")}</p>
+            <h1 className="projects-big">{t("PROJECTS", "PROJECTEN")}</h1>
             <a className="pill-link" href="#work">
-              Browse work <span aria-hidden="true">↓</span>
+              {t("Browse work", "Bekijk werk")}{" "}
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
           <div className="projects-phone-slot" aria-hidden="true">
@@ -72,13 +83,13 @@ function Projects() {
       {/* ---------- Toolbar ---------- */}
       <div id="work" className="projects-toolbar">
         <div className="view-toggle">
-          <span className="view-toggle__label">View</span>
+          <span className="view-toggle__label">{t("View", "Weergave")}</span>
 
           <button
             type="button"
             className={"view-btn" + (view === "single" ? " is-active" : "")}
             onClick={() => setView("single")}
-            aria-label="Single view"
+            aria-label={t("Single view", "Detailweergave")}
             aria-pressed={view === "single"}
           >
             <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
@@ -98,7 +109,7 @@ function Projects() {
             type="button"
             className={"view-btn" + (view === "list" ? " is-active" : "")}
             onClick={() => setView("list")}
-            aria-label="List view"
+            aria-label={t("List view", "Lijstweergave")}
             aria-pressed={view === "list"}
           >
             <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
@@ -133,7 +144,7 @@ function Projects() {
             type="button"
             className={"view-btn" + (view === "grid" ? " is-active" : "")}
             onClick={() => setView("grid")}
-            aria-label="Grid view"
+            aria-label={t("Grid view", "Rasterweergave")}
             aria-pressed={view === "grid"}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -205,8 +216,8 @@ function Projects() {
             </svg>
             <input
               type="search"
-              aria-label="Search projects"
-              placeholder="Search projects"
+              aria-label={t("Search projects", "Zoek projecten")}
+              placeholder={t("Search projects", "Zoek projecten")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -214,25 +225,35 @@ function Projects() {
 
           <select
             className="filter-btn"
-            aria-label="Project type"
+            aria-label={t("Project type", "Soort project")}
             value={type}
             onChange={(e) => setType(e.target.value)}
           >
-            <option value="">All projects</option>
-            <option value="Team project">Team projects</option>
-            <option value="Solo project">Solo projects</option>
+            <option value="">{t("All projects", "Alle projecten")}</option>
+            <option value="Team project">
+              {t("Team projects", "Teamprojecten")}
+            </option>
+            <option value="Solo project">
+              {t("Solo projects", "Soloprojecten")}
+            </option>
           </select>
           <button
             type="button"
             className="filter-btn"
             aria-label={
               sortDesc
-                ? "Year, newest first, sort by oldest"
-                : "Year, oldest first, sort by newest"
+                ? t(
+                    "Year, newest first, sort by oldest",
+                    "Jaar, nieuwste eerst, sorteer op oudste",
+                  )
+                : t(
+                    "Year, oldest first, sort by newest",
+                    "Jaar, oudste eerst, sorteer op nieuwste",
+                  )
             }
             onClick={() => setSortDesc((s) => !s)}
           >
-            Year
+            {t("Year", "Jaar")}
             <span className={"filter-btn__caret" + (sortDesc ? "" : " is-up")}>
               ▾
             </span>
@@ -269,7 +290,12 @@ function Projects() {
         ))}
         {!projects.length && (
           <div className="projects-empty" role="status">
-            <p>No projects match these filters.</p>
+            <p>
+              {t(
+                "No projects match these filters.",
+                "Geen projecten gevonden met deze filters.",
+              )}
+            </p>
             <button
               type="button"
               className="filter-btn"
@@ -278,16 +304,17 @@ function Projects() {
                 setType("");
               }}
             >
-              Clear filters
+              {t("Clear filters", "Wis filters")}
             </button>
           </div>
         )}
       </section>
       <p className="phone-credit">
         <a href="https://sketchfab.com/3d-models/iphone-15-pro-max-black-b6a3fb1799024cfe80537dbc92dabfdf">
-          Phone model by TechFreak
+          {t("Phone model by TechFreak", "Telefoonmodel door TechFreak")}
         </a>
-        {" · "}Compressed for web ·{" "}
+        {" · "}
+        {t("Compressed for web", "Gecomprimeerd voor het web")} ·{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
       </p>
       <Footer />

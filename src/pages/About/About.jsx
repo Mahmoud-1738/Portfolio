@@ -1,5 +1,6 @@
 import Waves from "../../components/Waves.jsx";
-import { Link } from "react-router-dom";
+import { Link } from "../../components/Link.jsx";
+import { useLanguage } from "../../hooks/useLanguage.js";
 import { useRef } from "react";
 import Footer from "../../components/Footer.jsx";
 import { useReveal } from "../../hooks/useReveal.js";
@@ -174,7 +175,7 @@ const ICONS = {
   ),
 };
 
-const SERVICES = [
+const SKILLS_EN = [
   {
     icon: ICONS.frontend,
     title: "Front-End",
@@ -222,14 +223,71 @@ const SERVICES = [
   },
 ];
 
+const SKILLS_NL = [
+  {
+    icon: ICONS.frontend,
+    title: "Front-end",
+    desc: "Ik bouw responsieve interfaces met React en CSS, van de indeling tot de interactie met knoppen.",
+    list: [
+      "React / Vite",
+      "Responsief ontwerp",
+      "HTML & CSS",
+      "JavaScript",
+      "Componenten",
+      "Toegankelijkheid",
+    ],
+  },
+  {
+    icon: ICONS.motion,
+    title: "Animatie en 3D",
+    desc: "Met GSAP en Three.js maak ik bewegende tekst, scrolleffecten en interactieve modellen.",
+    list: [
+      "GSAP",
+      "Scrolleffecten",
+      "Micro-interacties",
+      "Three.js / R3F",
+      "Overgangen",
+      "Hovereffecten",
+    ],
+  },
+  {
+    icon: ICONS.backend,
+    title: "Back-end",
+    desc: "Ik bouw API’s, verbind formulieren met databases en maak beheeromgevingen voor teams.",
+    list: [
+      "PHP",
+      "API’s",
+      "Databases",
+      "Formulieren",
+      "Koppelingen",
+      "Publicatie",
+    ],
+  },
+  {
+    icon: ICONS.seo,
+    title: "SEO en snelheid",
+    desc: "Ik schrijf paginabeschrijvingen en gebruik semantische HTML en geoptimaliseerde afbeeldingen.",
+    list: [
+      "Metatags",
+      "Semantische HTML",
+      "Alt-teksten",
+      "Lighthouse",
+      "Webafbeeldingen",
+      "Laadsnelheid",
+    ],
+  },
+];
 const STACK = ["PHP", "HTML", "JavaScript", "GSAP", "React", "Vite"];
 
 // One repeating unit of the marquee.
 function MarqueeUnit() {
+  const { t } = useLanguage();
   return (
     <>
       <span className="marquee__item">
-        Learn. <span className="marquee__accent">Build.</span> Repeat
+        {t("Learn.", "Leren.")}{" "}
+        <span className="marquee__accent">{t("Build.", "Bouwen.")}</span>{" "}
+        {t("Repeat", "Herhalen")}
       </span>
       <span className="marquee__sep" aria-hidden="true" />
     </>
@@ -237,12 +295,16 @@ function MarqueeUnit() {
 }
 
 function About() {
+  const { t, nl } = useLanguage();
   const trackRef = useRef(null);
   const pageRef = useRef(null);
   useReveal(pageRef);
   usePageMeta(
-    "About",
-    "Mahmoud Suliman studies Creative Software Development at Grafisch Lyceum Utrecht and builds websites with React and PHP.",
+    t("About", "Over mij"),
+    t(
+      "Mahmoud Suliman studies Creative Software Development at Grafisch Lyceum Utrecht and builds websites with React and PHP.",
+      "Mahmoud Suliman studeert Creative Software Development aan het Grafisch Lyceum Utrecht en bouwt websites met React en PHP.",
+    ),
   );
 
   const scroll = (dir) => {
@@ -256,50 +318,63 @@ function About() {
       <section className="about-hero wave-stage">
         <Waves />
         <div className="about-copy">
-          <p className="eyebrow">About me</p>
+          <p className="eyebrow">{t("About me", "Over mij")}</p>
           <h1 className="about-big" data-reveal="zoom">
             MAHMOUD
           </h1>
           <p className="about-hero__sub" data-reveal>
-            I’m Mahmoud Suliman, a web developer studying Creative Software
-            Development at Grafisch Lyceum Utrecht. I’m looking for an
-            internship or part-time role.
+            {t(
+              "I’m Mahmoud Suliman. I study Creative Software Development at Grafisch Lyceum Utrecht and I’m available for freelance web projects. I’m also looking for an internship or part-time role.",
+              "Ik ben Mahmoud Suliman. Ik studeer Creative Software Development aan het Grafisch Lyceum Utrecht en ben beschikbaar voor freelanceopdrachten. Ik zoek ook een stage of bijbaan.",
+            )}
           </p>
-          <Link to="/contact" className="pill-link">
-            Get in touch <span aria-hidden="true">↗</span>
+          <Link to="/services" className="pill-link">
+            {t("Services and pricing", "Diensten en tarieven")}{" "}
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
       <section className="about-intro">
         <h2 className="about-intro__label" data-reveal="left">
-          My approach
+          {t("My approach", "Mijn aanpak")}
         </h2>
         <div className="about-intro__col" data-reveal>
           <p>
-            I like working on the details people notice when they use a website.
-            How quickly can someone find the next act at a festival? Can they
-            place an order on a kiosk in their own language?
+            {t(
+              "I like working on the details people notice when they use a website. How quickly can someone find the next act at a festival? Can they place an order on a kiosk in their own language?",
+              "Ik let op de details die voor bezoekers het verschil maken. Hoe snel vindt iemand het volgende optreden op een festival? Kan iemand in de eigen taal bestellen bij een kiosk?",
+            )}
           </p>
           <p>
-            I work mostly with React, JavaScript and PHP. My favourite part is
-            the front end, especially layout, typography and motion.
+            {t(
+              "I work mostly with React, JavaScript and PHP. My favourite part is the front end, especially layout, typography and motion.",
+              "Ik werk vooral met React, JavaScript en PHP. Het liefst werk ik aan de front-end, met name aan de indeling, typografie en animaties.",
+            )}
           </p>
         </div>
         <div className="about-intro__col" data-reveal>
           <p>
-            I built <Link to="/projects/Festival-App">U Festival</Link> on my
-            own, from the live map to the schedule editor. For{" "}
-            <Link to="/projects/Kiosk">Happy Herbivore</Link>, I worked with a
-            team on a self-service kiosk and animated the welcome screen.
+            {t("I built ", "Ik bouwde ")}
+            <Link to="/projects/Festival-App">U Festival</Link>
+            {t(
+              " on my own, from the live map to the schedule editor. For ",
+              " zelfstandig, van de livekaart tot de programma-editor. Voor ",
+            )}
+            <Link to="/projects/Kiosk">Happy Herbivore</Link>
+            {t(
+              ", I worked with a team on a self-service kiosk and animated the welcome screen.",
+              " werkte ik in een team aan een bestelzuil en maakte ik de welkomstanimatie.",
+            )}
           </p>
           <p>
-            I’m exploring 3D on the web with Three.js. You can try it by
-            dragging the phone on the desktop{" "}
-            <Link to="/projects">projects page</Link>.
+            {t(
+              "I’m exploring 3D on the web with Three.js. On a computer, try dragging the phone on the ",
+              "Ik experimenteer met 3D op het web met Three.js. Probeer op je computer de telefoon te draaien op de ",
+            )}
+            <Link to="/projects">{t("projects page", "projectenpagina")}</Link>.
           </p>
         </div>
       </section>
-
       {/* ---------- Marquee ---------- */}
       <section className="marquee" aria-hidden="true">
         <div className="marquee__track">
@@ -321,17 +396,21 @@ function About() {
       <section className="about-services">
         <div className="about-services__head">
           <h2 className="about-services__title" data-reveal="left">
-            Services
+            {t("Skills", "Vaardigheden")}
           </h2>
           <div className="carousel-arrows">
             <button
               type="button"
               onClick={() => scroll(-1)}
-              aria-label="Previous"
+              aria-label={t("Previous", "Vorige")}
             >
               ‹
             </button>
-            <button type="button" onClick={() => scroll(1)} aria-label="Next">
+            <button
+              type="button"
+              onClick={() => scroll(1)}
+              aria-label={t("Next", "Volgende")}
+            >
               ›
             </button>
           </div>
@@ -341,10 +420,10 @@ function About() {
           className="services-track"
           ref={trackRef}
           role="region"
-          aria-label="Development services"
+          aria-label={t("Development skills", "Ontwikkelvaardigheden")}
           tabIndex={0}
         >
-          {SERVICES.map((s) => (
+          {(nl ? SKILLS_NL : SKILLS_EN).map((s) => (
             <article className="svc-card" key={s.title} data-reveal>
               <div className="svc-card__img">{s.icon}</div>
               <h3 className="svc-card__title">{s.title}</h3>
@@ -365,7 +444,7 @@ function About() {
       {/* ---------- Tech stack ---------- */}
       <section className="about-stack">
         <p className="about-stack__label" data-reveal>
-          Tools I use
+          {t("Tools I use", "Tools die ik gebruik")}
         </p>
         <div className="stack-grid">
           {STACK.map((t) => (
@@ -382,15 +461,19 @@ function About() {
           <Waves />
           <div className="about-cta__body">
             <span className="about-cta__logo" data-reveal="left">
-              WORK WITH ME
+              {t("WORK WITH ME", "SAMENWERKEN")}
             </span>
             <p className="about-cta__text" data-reveal>
-              I’m interested in teams where developers and designers work side
-              by side. I’d like to keep building web apps while learning more
-              about visual effects and game art.
+              {t(
+                "I’m looking for an internship or part-time role where I can work alongside developers and designers. I’d like to keep building web apps and learn more about visual effects and game art.",
+                "Ik zoek een stage of bijbaan waarin ik met ontwikkelaars en ontwerpers kan samenwerken. Ik wil webapps blijven bouwen en meer leren over visuele effecten en game art.",
+              )}
             </p>
-            <Link className="about-contact pill-link" to="/contact">
-              Get in touch ↗
+            <Link
+              className="about-contact pill-link"
+              to="/contact?service=career"
+            >
+              {t("Discuss a role", "Bespreek een vacature")} ↗
             </Link>
           </div>
         </div>

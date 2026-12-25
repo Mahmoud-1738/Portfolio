@@ -1,38 +1,74 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link as LanguageLink } from "react-router-dom";
+import { Link, NavLink } from "./Link.jsx";
+import { useLanguage } from "../hooks/useLanguage.js";
 import cvUrl from "../assets/CV.pdf?url";
 import "./Header.css";
 
 function Header() {
+  const { t, switchTo, nl } = useLanguage();
   return (
     <header className="site-header">
-      <Link to="/contact" className="availability">
+      <Link to="/services" className="availability">
         <span aria-hidden="true" />
-        Open to work
+        <span className="full-status">
+          {t("Available for freelance work", "Beschikbaar voor opdrachten")}
+        </span>
+        <span className="short-status">Freelance</span>
       </Link>
-      <nav aria-label="Main navigation">
-        <NavLink to="/" end>
+      <nav aria-label={t("Main navigation", "Hoofdnavigatie")}>
+        <NavLink to="/" end className="mobile-home">
           Home
         </NavLink>
-        <NavLink to="/projects">Projects</NavLink>
+        <NavLink to="/projects">{t("Projects", "Projecten")}</NavLink>
+        <NavLink to="/services">{t("Services", "Diensten")}</NavLink>
         <Link to="/" className="wordmark" aria-label="Mahmoud Suliman home">
           MAHMOUD
         </Link>
-        <NavLink to="/about">About</NavLink>
+        <NavLink to="/about">{t("About", "Over mij")}</NavLink>
         <NavLink to="/contact">Contact</NavLink>
       </nav>
-      <a className="cv-link" href={cvUrl} target="_blank" rel="noreferrer">
-        View CV{" "}
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-          <path
-            d="M3 13 13 3M3 3h10v10"
-            stroke="currentColor"
-            strokeWidth="1.5"
+      <div className="header-actions">
+        <LanguageLink
+          to={switchTo}
+          className="language-link"
+          aria-label={t("NL – Switch to Dutch", "EN – Wissel naar Engels")}
+          hrefLang={nl ? "en" : "nl"}
+          title={t("Nederlands", "English")}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
             fill="none"
-          />
-        </svg>
-      </a>
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+            <path d="M2 12h20" />
+          </svg>
+          {nl ? "EN" : "NL"}
+        </LanguageLink>
+        <a
+          className="cv-link"
+          href={cvUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={t("View CV", "Bekijk cv")}
+        >
+          <span>{t("View", "Bekijk")} </span>CV
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M3 13 13 3M3 3h10v10"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              fill="none"
+            />
+          </svg>
+        </a>
+      </div>
     </header>
   );
 }
-
 export default Header;

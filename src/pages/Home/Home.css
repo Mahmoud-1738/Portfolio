@@ -196,3 +196,50 @@
     margin-top: 0;
   }
 }
+
+.slide-controls {
+  position: relative;
+}
+.motion-toggle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e3ecff;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.motion-toggle:hover {
+  background: #fff2;
+}
+@media (max-width: 470px) {
+  .explore-hint {
+    margin: 0 auto 0 10px;
+  }
+  .explore-hint svg {
+    display: none;
+  }
+  .motion-toggle {
+    position: static;
+    transform: none;
+    order: -1;
+  }
+}
+@media (max-width: 364px) and (prefers-reduced-motion: no-preference) {
+  .explore-hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+  .explore-hint {
+    margin-left: 0;
+  }
+}

@@ -29,6 +29,7 @@ function Arrow({ angle = 0 }) {
 
 function Home() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const touchY = useRef(null);
   const current = slides[index];
   usePageMeta(
@@ -80,7 +81,7 @@ function Home() {
 
   return (
     <div className="home">
-      <Waves animated />
+      <Waves helix paused={paused} />
       <section
         className="home-stage"
         onTouchStart={(e) => {
@@ -133,6 +134,33 @@ function Home() {
           <span>Scroll to explore</span>
           <span>Swipe to explore</span>
         </div>
+        <button
+          type="button"
+          className="motion-toggle"
+          aria-label={
+            paused ? "Play background animation" : "Pause background animation"
+          }
+          title={
+            paused ? "Play background animation" : "Pause background animation"
+          }
+          onClick={() => setPaused((value) => !value)}
+        >
+          <svg
+            width="16"
+            height="16"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              d={
+                paused
+                  ? "M4 2 L14 8 4 14 Z"
+                  : "M4 2 h2.5 v12 H4 Z M9.5 2 H12 v12 H9.5 Z"
+              }
+            />
+          </svg>
+        </button>
         <div className="slide-select">
           <span aria-live="polite" aria-atomic="true">
             <span className="sr-only">{current.title} </span>0{index + 1}{" "}

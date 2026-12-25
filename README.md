@@ -1,6 +1,6 @@
 # Mahmoud Suliman — Web developer portfolio
 
-React 19, React Router and Vite. The landing page animates the SVG wave and headline. All pages reuse the blue gradient, wave pattern and typography. Motion is disabled for visitors who prefer reduced motion. GSAP handles section reveals. The Projects page loads its interactive phone separately on larger screens when motion is enabled.
+React 19, React Router and Vite. The homepage draws a rotating double helix with the Canvas 2D API. Visitors can pause it from the slide controls. Interior pages keep the static SVG waves, blue gradient and typography. Motion is disabled for visitors who prefer reduced motion. GSAP handles section reveals. The Projects page loads its interactive phone separately on larger screens when motion is enabled.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Open the local URL printed by Vite. Run `npm run lint` and `npm run build` to ch
 
 ## Manual checks
 
-1. On Home, use the mouse wheel, swipe, keyboard arrows and slide buttons. Check the destination for each word.
+1. On Home, use the mouse wheel, swipe, keyboard arrows and slide buttons. Check the destination for each word. Pause and resume the helix, then check that it stays still with reduced motion enabled.
 2. On Projects, switch between the three views, filter by team or solo, search by technology, change year order and clear an empty result.
 3. Open an individual project directly, use the gallery buttons and arrow keys, and check its website or source link.
 4. Test About and Contact at narrow widths. Test form responses with a mocked endpoint to avoid sending test messages.

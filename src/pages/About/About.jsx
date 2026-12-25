@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Footer from "../../components/Footer.jsx";
 import { useReveal } from "../../hooks/useReveal.js";
 import { usePageMeta } from "../../hooks/usePageMeta.js";
-import myPhoto from "../../assets/myfoto.jpeg";
 import "./About.css";
 
 // simple line icons in the site's blue accent
@@ -256,24 +255,19 @@ function About() {
       {/* ---------- Hero ---------- */}
       <section className="about-hero wave-stage">
         <Waves />
-        <div className="about-profile">
-          <div className="about-copy">
-            <p className="eyebrow">About me</p>
-            <h1 className="about-big" data-reveal="zoom">
-              MAHMOUD
-            </h1>
-            <p className="about-hero__sub" data-reveal>
-              I’m Mahmoud Suliman, a web developer studying Creative Software
-              Development at Grafisch Lyceum Utrecht. I’m looking for an
-              internship or part-time role.
-            </p>
-            <Link to="/contact" className="pill-link">
-              Get in touch <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <div className="about-portrait" data-reveal="zoom">
-            <img src={myPhoto} alt="Mahmoud Suliman by the water at night" />
-          </div>
+        <div className="about-copy">
+          <p className="eyebrow">About me</p>
+          <h1 className="about-big" data-reveal="zoom">
+            MAHMOUD
+          </h1>
+          <p className="about-hero__sub" data-reveal>
+            I’m Mahmoud Suliman, a web developer studying Creative Software
+            Development at Grafisch Lyceum Utrecht. I’m looking for an
+            internship or part-time role.
+          </p>
+          <Link to="/contact" className="pill-link">
+            Get in touch <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </section>
       <section className="about-intro">

@@ -14,7 +14,6 @@ import haphapinfo from "../assets/work/haphapinfo.webp";
 import haphappay from "../assets/work/haphappay.webp";
 import haphapbon from "../assets/work/haphapbon.webp";
 import haphapbon2 from "../assets/work/haphapbon2.webp";
-import snowBallImg from "../assets/work/SnowBall.webp";
 
 import ejhHome from "../assets/work/ejh-home.webp";
 import ejhShop from "../assets/work/ejh-shop.webp";
@@ -112,29 +111,6 @@ export const PROJECTS = [
     repository: "https://github.com/Mahmoud-1738/HapHap",
     teamType: "Team project",
     role: "I built the front end, animated the welcome screen in After Effects and designed the database structure. I also helped connect the interface to our PHP API.",
-  },
-  {
-    id: "snowball",
-    name: "Snowball Fight",
-    year: 2026,
-    category: "Browser game",
-    services: ["JavaScript", "Canvas", "HTML", "CSS"],
-    images: [snowBallImg],
-    captions: ["Two-player arena and custom map editor"],
-    description:
-      "A local two-player game where players dodge snowballs and try to outlast each other in a maze. Each round adds faster hazards, and players can make their own arenas.",
-    highlights: [
-      "Separate controls let two players share a keyboard.",
-      "The map editor validates custom layouts before starting a round.",
-      "A scoreboard tracks wins across rounds.",
-    ],
-    codeTitle: "How hazards speed up",
-    code: `function getHazardSpeed() {
-  return baseHazardSpeed + (roundNumber - 1) * hazardSpeedPerRound;
-}`,
-    repository: "https://github.com/Mahmoud-1738/SnowBall-fight",
-    teamType: "Solo project",
-    role: "I built the game in JavaScript and drew the arena on an HTML canvas. I wrote the movement, collision and scoring logic, then added a text-based map editor so players could change the maze.",
   },
   {
     id: "annexbios",

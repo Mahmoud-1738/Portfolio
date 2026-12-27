@@ -1,20 +1,26 @@
 export const dutchProjects = {
   "ejh-photography": {
-    category: "Fotografiewebsite en webshop voor prints",
+    category: "Fotografieportfolio en webshop voor prints",
     captions: [
       "Fotografieportfolio",
       "Webshop voor fotoprints",
       "Engelstalige homepage",
     ],
     description:
-      "Op deze Nederlands- en Engelstalige website kunnen bezoekers concert-, sport- en evenementfoto’s bekijken en prints bestellen. De fotograaf beheert de galerijen, voorraad en bestellingen vanuit één CMS.",
+      "Met een team van vier bouwden we een tweetalige website voor onze opdrachtgever EJH Photography. De fotograaf wilde zijn werk laten zien en fine art prints verkopen in het Nederlands en Engels. Hij wilde zijn foto’s, voorraad en bestellingen op één plek beheren.",
+    role: "Ik bouwde de openbare fotogalerij en de functies in het CMS waarmee de fotograaf foto’s kan ordenen en bijschriften in beide talen kan schrijven. Ik nam ook werk over dat nog niet af was. Uiteindelijk bouwde ik ongeveer de helft van het CMS. Daarnaast was ik verantwoordelijk voor de winkelwagen, de berekening van de verzendkosten en het afrekenen via PayPal.",
+    database: {
+      challenge:
+        "Dit was de eerste keer dat ik een webshop met PayPal bouwde. Het lastigste vond ik bepalen welke gegevens in welke tabel hoorden en hoe ik de tabellen aan elkaar moest koppelen. Eén bestelling kan meerdere prints bevatten en dezelfde print kan in verschillende bestellingen voorkomen.",
+      solution:
+        "Ik koppelde elke print via een bestelregel aan de bestelling. Op die regel bewaar ik de titel en de prijs op het moment van afrekenen. Als de fotograaf later een prijs in het CMS wijzigt, blijft bij eerdere bestellingen zichtbaar wat de klant heeft betaald.",
+    },
     highlights: [
-      "Het formaat van de grootste print bepaalt of de bestelling in een envelop of koker gaat.",
-      "De verzendkosten hangen af van de verpakking en het land van bestemming.",
-      "De webshop controleert het bedrag voordat een bestelling als betaald wordt gemarkeerd.",
+      "Bezoekers kunnen de galerij op categorie filteren en een foto vergroten.",
+      "Ik testte de verzendkosten voor vier landen met verschillende printformaten. Zodra één print groter is dan A4, gaat de hele bestelling in een koker in plaats van een envelop.",
+      "Ik richtte de PayPal-testomgeving voor het team in. De webshop vergelijkt het betaalde bedrag met het bestelbedrag voordat de bestelling de status ‘betaald’ krijgt.",
     ],
     credit: "Fotografie © EJH Photography",
-    role: "Ik werkte samen met het ontwikkelteam aan de website. Ik regelde ook de toegang tot de testomgeving van PayPal, zodat we het afrekenen zonder echte betalingen konden testen.",
   },
   "Festival-App": {
     category: "Progressieve webapp",

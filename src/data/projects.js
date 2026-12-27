@@ -24,8 +24,9 @@ const PROJECTS = [
   {
     id: "ejh-photography",
     name: "EJH Photography",
+    client: "EJH Photography",
     year: 2026,
-    category: "Photography website & print shop",
+    category: "Photography portfolio & print shop",
     services: ["PHP", "MySQL", "PayPal"],
     images: [ejhGallery, ejhShop, ejhHome],
     captions: [
@@ -34,16 +35,22 @@ const PROJECTS = [
       "English homepage",
     ],
     description:
-      "A Dutch and English website where visitors can explore concert, sports and event photography and order fine art prints. The photographer manages the galleries, stock and orders in one CMS.",
+      "Our team of four built a bilingual website for our client, EJH Photography. The photographer wanted to showcase his work and sell fine art prints in Dutch and English, with one place to manage photos, stock and orders.",
+    role: "I built the public portfolio gallery and the CMS tools the photographer uses to organise photos and write captions in both languages. I took over some unfinished work and ended up building about half of the CMS. I was also responsible for the cart, shipping calculations and PayPal checkout.",
+    database: {
+      challenge:
+        "This was my first time building an online shop with PayPal. The hardest part was deciding how to split the data into tables and connect them. One order can include several prints, and the same print can appear in many orders.",
+      solution:
+        "I linked orders and products through a separate table for order items. Each row records the print’s title and price at checkout, so changing a price in the CMS leaves earlier orders intact.",
+    },
     highlights: [
-      "The cart chooses an envelope or a tube based on the largest print in the order.",
-      "Shipping costs reflect the packaging and destination country.",
-      "The checkout verifies the payment amount before marking an order as paid.",
+      "Visitors can filter the gallery by category and open a photo for a closer look.",
+      "I tested shipping to four countries with different print sizes. A single print larger than A4 changes the whole shipment from an envelope to a tube.",
+      "I set up the PayPal sandbox for the team. The shop checks the payment amount against the order total before marking the order as paid.",
     ],
     live: "https://www.ejhphotography.com/en",
     credit: "Photography © EJH Photography",
     teamType: "Team project",
-    role: "I worked on the website with the development team and coordinated access to the PayPal sandbox so we could test checkout without making real payments.",
   },
   {
     id: "Festival-App",

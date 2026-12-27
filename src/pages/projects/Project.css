@@ -205,6 +205,42 @@
   color: rgba(255, 255, 255, 0.84);
 }
 
+.order-model {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 42px);
+  background: linear-gradient(#5f92e1, #5f92e1) center/85% 1px no-repeat;
+  margin: 22px 0;
+}
+.order-model div {
+  background: #0b152a;
+  border: 1px solid #33558b;
+  border-radius: 12px;
+  text-align: center;
+  padding: 17px 4px;
+}
+.order-model div:nth-child(2) {
+  border-color: #79afff;
+  background: linear-gradient(130deg, #133575, #0d2149);
+}
+.order-model dt {
+  font: 15px/1.5 monospace;
+  color: #bcd8ff;
+}
+.order-model dd {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+@media (max-width: 540px) {
+  .order-model {
+    grid-template-columns: 1fr;
+    background-size: 1px 85%;
+  }
+  .order-model div {
+    padding: 10px;
+  }
+}
+
 .project-highlights {
   list-style: none;
   margin: 0;

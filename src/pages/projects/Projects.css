@@ -267,6 +267,9 @@ select.filter-btn {
 .work-category {
   color: #bcc9e1;
 }
+.work-client {
+  color: #90bcff;
+}
 .work-info p {
   line-height: 1.7;
 }

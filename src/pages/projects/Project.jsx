@@ -118,6 +118,20 @@ function Project() {
     );
   }
 
+  const highlights = project.highlights?.length > 0 && (
+    <section data-reveal>
+      <h2 className="project-h2">{t("Highlights", "Kenmerken")}</h2>
+      <ul className="project-highlights">
+        {project.highlights.map((h) => (
+          <li key={h}>
+            <span className="project-check">✓</span>
+            {h}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
   return (
     <div className="project-page wave-stage" ref={pageRef}>
       <Waves />
@@ -129,7 +143,8 @@ function Project() {
         <header className="project-head">
           <div>
             <p className="eyebrow">
-              {teamType} · {project.year}
+              {project.client ? t("Client project", "Klantproject") : teamType}{" "}
+              · {project.year}
             </p>
             <h1 className="project-title" data-reveal="zoom">
               {project.name}
@@ -166,23 +181,15 @@ function Project() {
         <div className="project-body">
           <div className="project-main">
             <section data-reveal>
-              <h2 className="project-h2">{t("Overview", "Overzicht")}</h2>
+              <h2 className="project-h2">
+                {project.client
+                  ? t("The client brief", "De opdracht")
+                  : t("Overview", "Overzicht")}
+              </h2>
               <p className="project-desc">{project.description}</p>
             </section>
 
-            {project.highlights?.length > 0 && (
-              <section data-reveal>
-                <h2 className="project-h2">{t("Highlights", "Kenmerken")}</h2>
-                <ul className="project-highlights">
-                  {project.highlights.map((h) => (
-                    <li key={h}>
-                      <span className="project-check">✓</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            {!project.database && highlights}
 
             {project.role && (
               <section data-reveal>
@@ -190,6 +197,32 @@ function Project() {
                 <p className="project-desc">{project.role}</p>
               </section>
             )}
+
+            {project.database && (
+              <section data-reveal>
+                <h2 className="project-h2">
+                  {t("Designing the database", "De database ontwerpen")}
+                </h2>
+                <p className="project-desc">{project.database.challenge}</p>
+                <dl className="order-model">
+                  <div>
+                    <dt>orders</dt>
+                    <dd>{t("Order details", "Bestelgegevens")}</dd>
+                  </div>
+                  <div>
+                    <dt>order_items</dt>
+                    <dd>{t("Order lines", "Bestelregels")}</dd>
+                  </div>
+                  <div>
+                    <dt>products</dt>
+                    <dd>{t("Print catalogue", "Printcatalogus")}</dd>
+                  </div>
+                </dl>
+                <p className="project-desc">{project.database.solution}</p>
+              </section>
+            )}
+
+            {project.database && highlights}
 
             {project.code && (
               <section data-reveal>
@@ -204,6 +237,12 @@ function Project() {
           {/* ---------- Sidebar ---------- */}
           <aside className="project-side" data-reveal="right">
             <dl className="project-meta">
+              {project.client && (
+                <>
+                  <dt>{t("Client", "Opdrachtgever")}</dt>
+                  <dd>{project.client}</dd>
+                </>
+              )}
               <dt>{t("Year", "Jaar")}</dt>
               <dd>{project.date || project.year}</dd>
 

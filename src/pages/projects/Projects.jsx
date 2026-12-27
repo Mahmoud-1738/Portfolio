@@ -282,7 +282,14 @@ function Projects() {
                 </h2>
                 <span>{p.year}</span>
               </div>
-              <span className="work-category">{p.category}</span>
+              <span className="work-category">
+                {p.client && (
+                  <span className="work-client">
+                    {t("Client project", "Klantproject")} ·{" "}
+                  </span>
+                )}
+                {p.category}
+              </span>
               {view === "single" && <p>{p.description}</p>}
             </div>
             {view !== "grid" && <div className="work-stack">{services(p)}</div>}

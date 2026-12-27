@@ -198,6 +198,16 @@ function Project() {
               </section>
             )}
 
+            {project.checkout && (
+              <section data-reveal>
+                <h2 className="project-h2">
+                  {t("From cart to PayPal", "Van winkelwagen naar PayPal")}
+                </h2>
+                <p className="project-desc">{project.checkout.example}</p>
+                <p className="project-desc">{project.checkout.payment}</p>
+              </section>
+            )}
+
             {project.database && (
               <section data-reveal>
                 <h2 className="project-h2">

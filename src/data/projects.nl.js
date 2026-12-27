@@ -8,7 +8,13 @@ export const dutchProjects = {
     ],
     description:
       "Met een team van vier bouwden we een tweetalige website voor onze opdrachtgever EJH Photography. De fotograaf wilde zijn werk laten zien en fine art prints verkopen in het Nederlands en Engels. Hij wilde zijn foto’s, voorraad en bestellingen op één plek beheren.",
-    role: "Ik bouwde de winkelwagen en het afrekenproces, inclusief het adresformulier en de berekening van de verzendkosten. Ik koppelde de webshop aan PayPal zodat de fotograaf betalingen voor zijn prints kon ontvangen. Ook bouwde ik de openbare fotogalerij en de functies waarmee de fotograaf foto’s kan ordenen en bijschriften in beide talen kan schrijven. Ik nam extra werk over en bouwde in totaal ongeveer de helft van het CMS.",
+    role: "Ik bouwde de winkelwagen en het afrekenproces, inclusief het adresformulier en de koppeling met de Orders API van PayPal. Ook bouwde ik de openbare fotogalerij en de functies waarmee de fotograaf foto’s kan ordenen en bijschriften in beide talen kan schrijven. Ik nam extra werk over en bouwde in totaal ongeveer de helft van het CMS.",
+    checkout: {
+      example:
+        "In de winkelwagen kiest de klant het aantal prints. Bij het afrekenen berekent mijn code de verzendkosten op basis van het printformaat en het bezorgadres. Voor een print van € 37,50 in een koker kost verzending naar Nederland bijvoorbeeld € 7,95. Het totaal komt dan op € 45,45 inclusief btw.",
+      payment:
+        "De webshop slaat de bestelling op in afwachting van betaling en stuurt de klant door naar PayPal. Daar kan de klant betalen met een PayPal-account of betaalkaart. Na goedkeuring int de webshop de betaling. Op de server controleer ik of het bedrag overeenkomt met het totaal van de bestelling. Pas als het bedrag klopt, krijgt de bestelling de status ‘betaald’.",
+    },
     database: {
       challenge:
         "Dit was de eerste keer dat ik een webshop met PayPal bouwde. Het lastigste vond ik bepalen welke gegevens in welke tabel hoorden en hoe ik de tabellen aan elkaar moest koppelen. Eén bestelling kan meerdere prints bevatten en dezelfde print kan in verschillende bestellingen voorkomen.",
@@ -18,7 +24,6 @@ export const dutchProjects = {
     highlights: [
       "Bezoekers kunnen de galerij op categorie filteren en een foto vergroten.",
       "Ik testte de verzendkosten voor vier landen met verschillende printformaten. Zodra één print groter is dan A4, gaat de hele bestelling in een koker in plaats van een envelop.",
-      "Ik gebruikte de Orders API van PayPal om betalingen te innen. Mijn code controleert of het betaalde bedrag klopt voordat de bestelling de status ‘betaald’ krijgt.",
     ],
     credit: "Fotografie © EJH Photography",
   },

@@ -27,7 +27,7 @@ function Header() {
             {isFreelance ? "Freelance" : t("Internship", "Stage")}
           </span>
         </Link>
-        <MusicControl />
+        {!/^\/(nl\/)?music\/*$/i.test(pathname) && <MusicControl />}
       </div>
       <nav aria-label={t("Main navigation", "Hoofdnavigatie")}>
         <NavLink to="/" end className={isFreelance ? "mobile-home" : undefined}>

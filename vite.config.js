@@ -1,7 +1,14 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { checkPublishedMusic } from "./scripts/verifyMusic.js";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-})
+  plugins: [
+    react(),
+    {
+      name: "verify-portfolio-music",
+      apply: "build",
+      buildStart: checkPublishedMusic,
+    },
+  ],
+});

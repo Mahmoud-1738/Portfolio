@@ -5,25 +5,27 @@ import { useLanguage } from "../hooks/useLanguage.js";
 // The file is optional. No player or media requests until a track is supplied.
 const tracks = import.meta.glob("../assets/music.mp3", {
   eager: true,
-  query: "?url",
+  query: "?url&no-inline",
   import: "default",
 });
-const track = tracks["../assets/music.mp3"];
+const published = tracks["../assets/music.mp3"];
 
-export default function MusicControl() {
+export default function MusicControl({ preview, onReady, onFailure }) {
+  const track = preview || published;
   const { t } = useLanguage();
   const { analyserRef } = useContext(BackgroundContext);
   const player = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    const audio = player.current;
+    return () => {
+      audio?.pause();
       analyserRef.current?.context.close();
       analyserRef.current = null;
-    },
-    [analyserRef],
-  );
+    };
+  }, [analyserRef, track]);
 
   if (!track) return null;
 
@@ -65,7 +67,13 @@ export default function MusicControl() {
         ref={player}
         src={track}
         loop
-        preload="none"
+        preload={preview ? "auto" : "none"}
+        onCanPlay={onReady}
+        onError={() => {
+          setFailed(true);
+          setPlaying(false);
+          onFailure?.();
+        }}
         onPlaying={() => setPlaying(true)}
         onPause={() => {
           setPlaying(false);

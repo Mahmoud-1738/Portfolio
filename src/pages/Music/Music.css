@@ -1,0 +1,88 @@
+.music-page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: clamp(120px, 11vw, 174px) var(--gutter) 64px;
+}
+.music-panel {
+  width: min(100%, 630px);
+  min-width: 0;
+}
+.music-panel h1,
+.music-panel h2 {
+  margin: 0;
+  font:
+    400 clamp(44px, 9.5vw, 94px) / 1.07 GTProelium,
+    sans-serif;
+  text-transform: uppercase;
+}
+.music-panel h1 {
+  margin-top: 20px;
+}
+.music-panel h2 {
+  font-size: 34px;
+}
+.music-panel p:not(.eyebrow) {
+  margin: 10px 0 0;
+  line-height: 1.6;
+  color: #e2ecff;
+}
+.music-card {
+  margin-top: 20px;
+  padding: clamp(20px, 3vw, 30px);
+  background: linear-gradient(140deg, #10275ae8, #030c24ed);
+  border: 1px solid #bbd5ff60;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px #0002;
+  font-size: 15px;
+}
+.music-actions,
+.music-preview {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.music-preview {
+  flex-wrap: nowrap;
+  padding: 12px;
+  background: #020b2480;
+  border-radius: 12px;
+  gap: 12px;
+}
+.music-preview .music-toggle {
+  flex-shrink: 0;
+}
+.music-preview bdi {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.music-preview > span:last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.music-actions .pill-link {
+  cursor: pointer;
+}
+.music-upload,
+.music-clear {
+  font: inherit;
+  color: #c8dfff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.music-panel .music-card p.music-error {
+  color: #ffb5ab;
+}
+@media (max-width: 860px) {
+  .music-page {
+    padding-top: 155px;
+  }
+}

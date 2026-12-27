@@ -6,6 +6,7 @@ import { BackgroundContext } from "./hooks/useAnimatedCanvas.js";
 import Header from "./components/Header.jsx";
 import Home from "./pages/Home/Home.jsx";
 
+const Music = lazy(() => import("./pages/Music/Music.jsx"));
 const About = lazy(() => import("./pages/About/About.jsx"));
 const Projects = lazy(() => import("./pages/projects/Projects.jsx"));
 const Project = lazy(() => import("./pages/projects/Project.jsx"));
@@ -50,6 +51,7 @@ export default function AnimatedRoutes() {
                   )
                 }
               />
+              <Route path="music" element={<Music />} />
               <Route path="about" element={<About />} />
               <Route path="projects" element={<Projects />} />
               <Route path="projects/:id" element={<Project />} />

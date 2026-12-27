@@ -19,7 +19,15 @@ The default internship build shows availability, projects, a CV and a short cont
 
 ## Optional music
 
-Add a track you have permission to publish as `src/assets/music.mp3` and rebuild. The header shows a music button only when the file exists. Playback starts on request at a low volume, loops across page changes and drives the inner waves with low-frequency audio. Removing the file and rebuilding hides the button again.
+Visitors can start a low-volume loop from the header when a track is available. The interior waves respond to bass frequencies. To publish or replace the track, use the GitHub account **Mahmoud-1738**.
+
+1. Open `/music` or `/nl/music`. Choose an MP3 between one second and five minutes, up to 4 MiB. The page checks the frames, removes ID3 tags and previews the file locally. Anyone can use the preview. It sends no audio to the server.
+2. Select **Save music.mp3**. Keep the exact filename, including lowercase letters. Only publish music you have the right to share. The file will be public and remain in Git history.
+3. Select **Upload on GitHub** and upload that saved copy to `src/assets`. Commit directly to `main` in the GitHub web interface. Vercel builds the new version automatically. To hide playback again, delete `src/assets/music.mp3` on GitHub and commit the deletion.
+
+There is no upload API or admin password on the site. When the file is present, the [build check](scripts/verifyMusic.js) validates its size, structure and duration. It requires a verified GitHub web commit by owner ID `180165597` for the latest change to that path and compares the bytes with the signed revision. Builds stop if GitHub cannot confirm the upload. Protect access to the repository and Vercel, since administrators can change the code or deployment settings.
+
+Run `node --test tests/*.test.js` to check the file and ownership rules. Use `npm run dev` for local experiments. Production builds with music require a Git checkout or Vercel commit SHA and access to GitHub.
 
 ## Freelance work and languages
 

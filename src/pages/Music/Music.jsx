@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import playlist from "virtual:portfolio-music";
 import Waves from "../../components/Waves.jsx";
 import MusicControl from "../../components/MusicControl.jsx";
 import { useLanguage } from "../../hooks/useLanguage.js";
@@ -86,10 +87,25 @@ export default function Music() {
         <h1>{t("Portfolio music", "Portfoliomuziek")}</h1>
         <p>
           {t(
-            "Listen on this device first. Only Mahmoud-1738 can publish the track for visitors through GitHub.",
-            "Luister eerst op dit apparaat. Alleen Mahmoud-1738 kan het nummer via GitHub publiceren voor bezoekers.",
+            "Only Mahmoud-1738 can publish music through GitHub. Visitors choose when to start listening.",
+            "Alleen Mahmoud-1738 kan muziek publiceren via GitHub. Bezoekers kiezen zelf wanneer ze luisteren.",
           )}
         </p>
+        {playlist.length > 0 && (
+          <section className="music-card">
+            <div className="playlist-heading">
+              <h2>{t("Live playlist", "Live afspeellijst")}</h2>
+              {!file && <MusicControl />}
+            </div>
+            <ol>
+              {playlist.map(({ src, title }, index) => (
+                <li key={src + index}>
+                  <bdi>{title}</bdi>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
         <section className="music-card">
           <h2>{t("1. Preview your track", "1. Beluister je nummer")}</h2>
           <p>
@@ -152,13 +168,8 @@ export default function Music() {
           <h2>{t("2. Publish with GitHub", "2. Publiceer via GitHub")}</h2>
           <p>
             {t(
-              "Save the prepared copy, then select it on GitHub. Keep the exact name ",
-              "Sla de kopie op en selecteer die op GitHub. Gebruik precies de naam ",
-            )}
-            <strong>music.mp3</strong>
-            {t(
-              " and commit to main. Vercel checks the upload before publishing it.",
-              " en commit naar main. Vercel controleert de upload voor publicatie.",
+              "Save the copy, select it on GitHub and commit to main. Use a new filename to add a track or use the same name to replace one. The newest upload plays first.",
+              "Sla de kopie op, selecteer die op GitHub en commit naar main. Gebruik een nieuwe bestandsnaam om een nummer toe te voegen of dezelfde naam om het te vervangen. Het nieuwste nummer speelt als eerste.",
             )}
           </p>
           <p>
@@ -169,8 +180,8 @@ export default function Music() {
           </p>
           {file && ready && !error && (
             <div className="music-actions">
-              <a className="pill-link" download="music.mp3" href={file.url}>
-                {t("Save music.mp3", "Bewaar music.mp3")} ↓
+              <a className="pill-link" download={file.name} href={file.url}>
+                {t("Save MP3", "Bewaar mp3")} ↓
               </a>
               <a
                 className="music-upload"

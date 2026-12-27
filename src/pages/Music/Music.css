@@ -37,6 +37,22 @@
   box-shadow: 0 12px 32px #0002;
   font-size: 15px;
 }
+.playlist-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.music-card ol {
+  padding-left: 1.4em;
+  margin: 14px 0 0;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.music-card li::marker {
+  color: #b6d6ff;
+}
 .music-actions,
 .music-preview {
   display: flex;
@@ -52,10 +68,7 @@
   border-radius: 12px;
   gap: 12px;
 }
-.music-preview .music-toggle {
-  flex-shrink: 0;
-}
-.music-preview bdi {
+.music-preview > bdi {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

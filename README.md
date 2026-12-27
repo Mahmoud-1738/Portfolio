@@ -19,13 +19,13 @@ The default internship build shows availability, projects, a CV and a short cont
 
 ## Optional music
 
-Visitors can start a low-volume loop from the header when a track is available. The interior waves respond to bass frequencies. To publish or replace the track, use the GitHub account **Mahmoud-1738**.
+Visitors press **Music** in the header to start playback. **Next track** skips to the next song. The playlist loops in order of most recent upload, with ties sorted by title. The interior waves respond to bass frequencies. The site requests no music before the visitor presses a playback control.
 
-1. Open `/music` or `/nl/music`. Choose an MP3 between one second and five minutes, up to 4 MiB. The page checks the frames, removes ID3 tags and previews the file locally. Anyone can use the preview. It sends no audio to the server.
-2. Select **Save music.mp3**. Keep the exact filename, including lowercase letters. Only publish music you have the right to share. The file will be public and remain in Git history.
-3. Select **Upload on GitHub** and upload that saved copy to `src/assets`. Commit directly to `main` in the GitHub web interface. Vercel builds the new version automatically. To hide playback again, delete `src/assets/music.mp3` on GitHub and commit the deletion.
+1. Open `/music` or `/nl/music` to check the live playlist and preview an MP3 between one second and five minutes, up to 4 MiB. The preview stays on your device.
+2. Select **Save MP3** to save a copy without ID3 tags or cover art. Choose a filename that works as a public track title. Only publish music you have the right to share. The file will be public and remain in Git history.
+3. Select **Upload on GitHub** and upload the saved copy directly into `src/assets` using the **Mahmoud-1738** account. Commit to `main` in the GitHub web interface. Use a new filename to add a song, or the same filename to replace it. Delete a track in GitHub to remove it from playback. Vercel rebuilds automatically.
 
-There is no upload API or admin password on the site. When the file is present, the [build check](scripts/verifyMusic.js) validates its size, structure and duration. It requires a verified GitHub web commit by owner ID `180165597` for the latest change to that path and compares the bytes with the signed revision. Builds stop if GitHub cannot confirm the upload. Protect access to the repository and Vercel, since administrators can change the code or deployment settings.
+The [build check](scripts/verifyMusic.js) validates each MP3, requires a verified GitHub web commit by owner ID `180165597` for the latest change to its path and compares its original bytes with the signed revision. It strips tags and artwork before including audio in the site. Builds stop if GitHub cannot confirm an upload. Protect access to the repository and Vercel, since administrators can change the code or deployment settings.
 
 Run `node --test tests/*.test.js` to check the file and ownership rules. Use `npm run dev` for local experiments. Production builds with music require a Git checkout or Vercel commit SHA and access to GitHub.
 

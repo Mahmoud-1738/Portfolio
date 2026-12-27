@@ -1,22 +1,18 @@
 import { useContext, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import playlist from "virtual:portfolio-music";
 import { BackgroundContext } from "../hooks/useAnimatedCanvas.js";
 import { useLanguage } from "../hooks/useLanguage.js";
 
-// The file is optional. No player or media requests until a track is supplied.
-const tracks = import.meta.glob("../assets/music.mp3", {
-  eager: true,
-  query: "?url&no-inline",
-  import: "default",
-});
-const published = tracks["../assets/music.mp3"];
-
 export default function MusicControl({ preview, onReady, onFailure }) {
-  const track = preview || published;
   const { t } = useLanguage();
   const { analyserRef } = useContext(BackgroundContext);
   const player = useRef(null);
+  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const track = preview || playlist[index]?.src;
+  const multiple = !preview && playlist.length > 1;
 
   useEffect(() => {
     const audio = player.current;
@@ -25,16 +21,12 @@ export default function MusicControl({ preview, onReady, onFailure }) {
       analyserRef.current?.context.close();
       analyserRef.current = null;
     };
-  }, [analyserRef, track]);
+  }, [analyserRef]);
 
   if (!track) return null;
 
-  async function toggle() {
+  async function play() {
     const audio = player.current;
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
     setFailed(false);
     try {
       if (!analyserRef.current && window.AudioContext) {
@@ -58,16 +50,26 @@ export default function MusicControl({ preview, onReady, onFailure }) {
     }
   }
 
+  const next = multiple ? (index + 1) % playlist.length : 0;
+  function advance() {
+    // Change the source on the same element so the analyser and playback
+    // permission survive track changes, including on mobile Safari.
+    flushSync(() => setIndex(next));
+    play();
+  }
+
   const label = playing
     ? t("Pause music", "Muziek pauzeren")
     : t("Play music", "Muziek afspelen");
+  const nextLabel = t("Next track", "Volgend nummer");
   return (
-    <>
+    <div className="music-player">
       <audio
         ref={player}
         src={track}
-        loop
+        loop={!multiple}
         preload={preview ? "auto" : "none"}
+        onEnded={multiple ? advance : undefined}
         onCanPlay={onReady}
         onError={() => {
           setFailed(true);
@@ -75,7 +77,8 @@ export default function MusicControl({ preview, onReady, onFailure }) {
           onFailure?.();
         }}
         onPlaying={() => setPlaying(true)}
-        onPause={() => {
+        onPause={(event) => {
+          if (!event.currentTarget.paused) return;
           setPlaying(false);
           analyserRef.current?.context.suspend();
         }}
@@ -83,29 +86,50 @@ export default function MusicControl({ preview, onReady, onFailure }) {
       <button
         type="button"
         className="music-toggle"
-        onClick={toggle}
-        title={label}
+        onClick={() =>
+          player.current.paused ? play() : player.current.pause()
+        }
+        title={preview ? label : `${label} · ${playlist[index].title}`}
         aria-label={label}
         aria-pressed={playing}
       >
         <svg
-          width="18"
-          height="18"
+          width="16"
+          height="16"
           viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
+          fill="currentColor"
           aria-hidden="true"
         >
-          <path d="M2 9v2M6 6v8M10 3v14M14 7v6M18 9v2" />
+          <path d={playing ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 3v14l12-7z"} />
         </svg>
+        {!preview && <span>{t("Music", "Muziek")}</span>}
       </button>
-      {failed && (
-        <span role="alert" className="sr-only">
-          {t("Music unavailable", "Muziek niet beschikbaar")}
-        </span>
+      {multiple && (
+        <button
+          type="button"
+          className="music-next"
+          onClick={advance}
+          aria-label={nextLabel}
+          title={`${nextLabel} · ${playlist[next].title}`}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M3 4v12l10-6zM14 4h3v12h-3z" />
+          </svg>
+        </button>
       )}
-    </>
+      <span className="sr-only" aria-live="polite">
+        {failed
+          ? t("Music unavailable", "Muziek niet beschikbaar")
+          : playing && !preview
+            ? playlist[index].title
+            : ""}
+      </span>
+    </div>
   );
 }

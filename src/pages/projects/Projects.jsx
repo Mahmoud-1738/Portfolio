@@ -33,7 +33,9 @@ function Projects() {
   );
 
   const q = query.trim().toLowerCase();
-  const projects = getProjects(lang)
+  const allProjects = getProjects(lang);
+  const hasMultipleTypes = new Set(allProjects.map((p) => p.teamType)).size > 1;
+  const projects = allProjects
     .filter(
       (p) =>
         (!q ||
@@ -223,20 +225,22 @@ function Projects() {
             />
           </label>
 
-          <select
-            className="filter-btn"
-            aria-label={t("Project type", "Soort project")}
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-          >
-            <option value="">{t("All projects", "Alle projecten")}</option>
-            <option value="Team project">
-              {t("Team projects", "Teamprojecten")}
-            </option>
-            <option value="Solo project">
-              {t("Solo projects", "Soloprojecten")}
-            </option>
-          </select>
+          {hasMultipleTypes && (
+            <select
+              className="filter-btn"
+              aria-label={t("Project type", "Soort project")}
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+            >
+              <option value="">{t("All projects", "Alle projecten")}</option>
+              <option value="Team project">
+                {t("Team projects", "Teamprojecten")}
+              </option>
+              <option value="Solo project">
+                {t("Solo projects", "Soloprojecten")}
+              </option>
+            </select>
+          )}
           <button
             type="button"
             className="filter-btn"

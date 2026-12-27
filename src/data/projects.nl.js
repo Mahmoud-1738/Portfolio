@@ -29,24 +29,25 @@ export const dutchProjects = {
     ],
     credit: "Fotografie © EJH Photography",
   },
-  "Festival-App": {
-    category: "Progressieve webapp",
+  "utrechts-archief": {
+    category: "Interactieve tentoonstelling · Ontmoet de Oudegracht",
     captions: [
-      "Aftellen tot het festival en nieuws",
-      "Plattegrond van het terrein",
-      "Programma per podium",
-      "Bezoekersinformatie",
-      "Programma bewerken",
-      "Programmabeheer",
+      "De Vismarkt met de film, de kaart en een kijkvraag voor kinderen",
+      "De tijdlijn bij de Maartensbrug",
+      "De bezoekersapp op laptop, tablet en telefoon",
+      "Nederlandse en Engelse teksten over de Vismarkt bewerken in het CMS",
+      "Het precieze moment kiezen waarop een plek in de film verschijnt",
     ],
     description:
-      "Een mobiele gids voor U Festival in Utrecht. Bezoekers plannen hun dag per podium, bewaren favoriete optredens en vinden hun weg op het terrein, ook bij een slechte verbinding.",
+      "Voor de tentoonstelling Ontmoet de Oudegracht vroeg Het Utrechts Archief studenten om gezinnen via een aanraakscherm door Utrecht te laten varen. In mijn prototype tikken bezoekers op een brug op de kaart. De film springt dan naar die plek op de gracht.",
     highlights: [
-      "De kaart gebruikt gps-coördinaten om je locatie op een getekende plattegrond te tonen.",
-      "Een lokale kopie van het programma blijft beschikbaar als de API uitvalt.",
-      "Organisatoren kunnen het programma aanpassen via een beveiligde beheerpagina.",
+      "Terwijl de film speelt, volgt een boot de route op de kaart. Bij elke halte verschijnen archiefbeelden en een kijkvraag voor kinderen.",
+      "Bezoekers kunnen wisselen tussen Nederlands en Engels en de tijdlijn met het toetsenbord bedienen.",
+      "In het CMS kunnen medewerkers de film pauzeren om een moment te kiezen, de markering op de kaart verslepen en eerdere versies terugzetten.",
     ],
-    role: "Ik ontwierp de mobiele interface, bouwde de React-app en schreef de Express-API. Ook maakte ik een editor waarmee organisatoren de speeltijden zelf kunnen aanpassen.",
+    role: "Ik was de enige ontwikkelaar bij deze groepsopdracht op het Grafisch Lyceum Utrecht. Ik bouwde de bezoekersapp, het CMS in PHP en de MySQL-database. De afspeeltijd van de film bepaalt waar de boot op de Leaflet-kaart ligt. Zo blijven de route en het verhaal gelijklopen, ook als bezoekers vooruit- of terugspoelen.",
+    credit:
+      "Beelden uit de demo · Archiefbeelden van Het Utrechts Archief · Kaart © OpenStreetMap-bijdragers",
   },
   Kiosk: {
     category: "Zelfbedieningskiosk",

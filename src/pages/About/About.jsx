@@ -341,8 +341,8 @@ function About() {
         <div className="about-intro__col" data-reveal>
           <p>
             {t(
-              "I like working on the details people notice when they use a website. How quickly can someone find the next act at a festival? Can they place an order on a kiosk in their own language?",
-              "Ik let op de details die voor bezoekers het verschil maken. Hoe snel vindt iemand het volgende optreden op een festival? Kan iemand in de eigen taal bestellen bij een kiosk?",
+              "I like working on the details people notice when they use a website. Can a child tap a bridge on a map and see it in a film? Can they place an order on a kiosk in their own language?",
+              "Ik let op de details die voor bezoekers het verschil maken. Kan een kind op een brug op de kaart tikken en die meteen in een film zien? Kan iemand in de eigen taal bestellen bij een kiosk?",
             )}
           </p>
           <p>
@@ -354,11 +354,11 @@ function About() {
         </div>
         <div className="about-intro__col" data-reveal>
           <p>
-            {t("I built ", "Ik bouwde ")}
-            <Link to="/projects/Festival-App">U Festival</Link>
+            {t("For ", "Voor ")}
+            <Link to="/projects/utrechts-archief">Het Utrechts Archief</Link>
             {t(
-              " on my own, from the live map to the schedule editor. For ",
-              " zelfstandig, van de livekaart tot de programma-editor. Voor ",
+              ", I built a touchscreen prototype that synchronises a canal film with a map. I also built the CMS for archive staff. For ",
+              " bouwde ik een prototype dat een film van de Oudegracht op een aanraakscherm koppelt aan een kaart. Ook maakte ik het CMS voor de archiefmedewerkers. Voor ",
             )}
             <Link to="/projects/Kiosk">Happy Herbivore</Link>
             {t(

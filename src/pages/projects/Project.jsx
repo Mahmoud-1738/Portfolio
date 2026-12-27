@@ -161,7 +161,9 @@ function Project() {
               rel="noreferrer"
             >
               {project.live
-                ? t("Visit website ↗", "Bezoek website ↗")
+                ? project.repository
+                  ? t("Try the demo ↗", "Bekijk de demo ↗")
+                  : t("Visit website ↗", "Bezoek website ↗")
                 : t("View on GitHub ↗", "Bekijk op GitHub ↗")}
             </a>
           )}
@@ -267,6 +269,21 @@ function Project() {
 
               <dt>Type</dt>
               <dd>{teamType}</dd>
+
+              {project.live && project.repository && (
+                <>
+                  <dt>{t("Source code", "Broncode")}</dt>
+                  <dd>
+                    <a
+                      href={project.repository}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {t("View on GitHub ↗", "Bekijk op GitHub ↗")}
+                    </a>
+                  </dd>
+                </>
+              )}
 
               <dt>{t("Stack", "Technieken")}</dt>
               <dd>

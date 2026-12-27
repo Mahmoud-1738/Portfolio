@@ -320,6 +320,10 @@
 .project-meta dd:last-child {
   margin: 0;
 }
+.project-meta a {
+  color: #bcd8ff;
+  text-underline-offset: 3px;
+}
 .next-project {
   display: flex;
   align-items: center;

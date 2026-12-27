@@ -2,12 +2,11 @@ import { dutchProjects } from "./projects.nl.js";
 // Single source of truth for projects — used by the list page and detail page.
 // Import images so Vite bundles them and gives valid URLs at runtime.
 import annexBiosImg from "../assets/work/AnnexBios.webp";
-import uFestivalImg from "../assets/work/UFestivalApp.webp";
-import uFestivalCms from "../assets/work/UFestivalCMS.webp";
-import uFestivalCms2 from "../assets/work/UFestivalCMS2.webp";
-import UFestivalmap from "../assets/work/UFestivalmap.webp";
-import uFestivalmapschema from "../assets/work/UFestivalschema.webp";
-import uFestivalmapinfo from "../assets/work/UFestivalinfo.webp";
+import vismarkt from "../assets/work/oudegracht/vismarkt.webp";
+import maartensbrug from "../assets/work/oudegracht/maartensbrug.webp";
+import devices from "../assets/work/oudegracht/devices.webp";
+import editor from "../assets/work/oudegracht/editor.webp";
+import timing from "../assets/work/oudegracht/timing.webp";
 import kioskImg from "../assets/work/Kiosk.webp";
 import haphap from "../assets/work/haphapanimation.webp";
 import haphapstart from "../assets/work/haphapstartpagina.webp";
@@ -60,37 +59,32 @@ const PROJECTS = [
     teamType: "Team project",
   },
   {
-    id: "Festival-App",
-    name: "U Festival",
+    id: "utrechts-archief",
+    name: "Het Utrechts Archief",
     year: 2026,
-    category: "Progressive web app",
-    services: ["React", "Vite", "Express", "JavaScript"],
-    images: [
-      uFestivalImg,
-      UFestivalmap,
-      uFestivalmapschema,
-      uFestivalmapinfo,
-      uFestivalCms,
-      uFestivalCms2,
-    ],
+    category: "Interactive exhibition · Ontmoet de Oudegracht",
+    services: ["JavaScript", "Leaflet", "PHP", "MySQL"],
+    images: [vismarkt, maartensbrug, devices, editor, timing],
     captions: [
-      "Festival countdown and news",
-      "Festival grounds map",
-      "Stage timetable",
-      "Visitor information",
-      "Schedule editor",
-      "Schedule management",
+      "The Vismarkt stop with the film, map and a question for children",
+      "The timeline paused at the Maartensbrug",
+      "The visitor app on a laptop, tablet and phone",
+      "Editing the Dutch and English text for the Vismarkt in the CMS",
+      "Setting the exact moment a stop appears in the film",
     ],
     description:
-      "A pocket guide for U Festival in Utrecht. Visitors can plan their day by stage, save favourite acts and find their way around the grounds, even when the network is unreliable.",
+      "For the exhibition Ontmoet de Oudegracht, Het Utrechts Archief asked students to help families explore Utrecht by boat on a touchscreen. In my prototype, visitors tap a bridge on the map to jump to that point in a film of the canal.",
     highlights: [
-      "The map translates GPS coordinates into a position on a custom illustration.",
-      "A bundled timetable keeps the schedule available if the API is unreachable.",
-      "Organisers can update the lineup through a password-protected editor.",
+      "As the film plays, a boat follows the route on the map. At each stop, visitors see archive images and a question for children.",
+      "Visitors can switch between Dutch and English or use the keyboard to explore the timeline.",
+      "In the CMS, staff can pause the film to set a stop, drag its marker on the map and restore earlier edits.",
     ],
-    repository: "https://github.com/Mahmoud-1738/Festival-App",
-    teamType: "Solo project",
-    role: "I designed the mobile interface, built the React app and wrote the Express API. I also built the schedule editor so organisers could change set times without editing code.",
+    role: "I was the sole developer on this team assignment at Grafisch Lyceum Utrecht. I built the visitor app, the PHP content management system and the MySQL database. I used the film’s playback time to position the boat on the Leaflet map, so the route and the story stay in sync even when visitors skip ahead or go back.",
+    credit:
+      "Demo stills · Archive images from Het Utrechts Archief · Map © OpenStreetMap contributors",
+    repository: "https://github.com/Mahmoud-1738/Utrechts-Archief-v2",
+    live: "https://u240407.gluwebsite.nl/oudegracht/public/",
+    teamType: "Team project",
   },
   {
     id: "Kiosk",

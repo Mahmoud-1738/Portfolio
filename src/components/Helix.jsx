@@ -1,17 +1,12 @@
-import { useEffect, useRef, useSyncExternalStore } from "react";
-
-const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-function onMotionChange(callback) {
-  motion.addEventListener("change", callback);
-  return () => motion.removeEventListener("change", callback);
-}
+import { useAnimatedCanvas } from "../hooks/useAnimatedCanvas.js";
 
 const TAU = Math.PI * 2;
 const PERIOD = 16000;
 
 // Project two opposing helices onto a diagonal axis. A strand's depth controls
 // its brightness, and its cross-section opens into a fan of fine filaments.
-function drawHelix(ctx, width, height, phase) {
+function drawHelix(ctx, width, height, time) {
+  const phase = (TAU * (time % PERIOD)) / PERIOD;
   if (!width || !height) return;
   ctx.clearRect(0, 0, width, height);
   const portrait = width < height;
@@ -93,58 +88,7 @@ function drawHelix(ctx, width, height, phase) {
   ctx.restore();
 }
 
-export default function Helix({ paused }) {
-  const allowMotion = useSyncExternalStore(
-    onMotionChange,
-    () => motion.matches,
-  );
-  const ref = useRef(null);
-  const elapsed = useRef(0);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let width, height, frame, last;
-    const paint = () =>
-      drawHelix(ctx, width, height, (TAU * elapsed.current) / PERIOD);
-    const resize = () => {
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      if (!width || !height) return;
-      const scale = Math.min(window.devicePixelRatio || 1, 2, 2400 / width);
-      canvas.width = Math.round(width * scale);
-      canvas.height = Math.round(height * scale);
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      paint();
-    };
-    function tick(now) {
-      if (last == null) last = now;
-      if (now - last >= 1000 / 30 - 1) {
-        elapsed.current =
-          (elapsed.current + Math.min(now - last, 100)) % PERIOD;
-        last = now;
-        paint();
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    function syncPlayback() {
-      cancelAnimationFrame(frame);
-      last = null;
-      if (allowMotion && !paused && !document.hidden)
-        frame = requestAnimationFrame(tick);
-    }
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
-    resize();
-    syncPlayback();
-    document.addEventListener("visibilitychange", syncPlayback);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", syncPlayback);
-    };
-  }, [paused, allowMotion]);
-
+export default function Helix() {
+  const ref = useAnimatedCanvas(drawHelix);
   return <canvas ref={ref} className="helix" aria-hidden="true" />;
 }

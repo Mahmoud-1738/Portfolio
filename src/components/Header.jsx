@@ -1,26 +1,42 @@
-import { Link as LanguageLink } from "react-router-dom";
+import { isFreelance } from "../portfolio.js";
+import MotionToggle from "./MotionToggle.jsx";
+import MusicControl from "./MusicControl.jsx";
+import { useLocation, Link as LanguageLink } from "react-router-dom";
 import { Link, NavLink } from "./Link.jsx";
 import { useLanguage } from "../hooks/useLanguage.js";
 import cvUrl from "../assets/CV.pdf?url";
 import "./Header.css";
 
 function Header() {
+  const { pathname } = useLocation();
   const { t, switchTo, nl } = useLanguage();
   return (
     <header className="site-header">
-      <Link to="/services" className="availability">
-        <span aria-hidden="true" />
-        <span className="full-status">
-          {t("Available for freelance work", "Beschikbaar voor opdrachten")}
-        </span>
-        <span className="short-status">Freelance</span>
-      </Link>
+      <div className="header-status">
+        <Link
+          to={isFreelance ? "/services" : "/contact"}
+          className="availability"
+        >
+          <span aria-hidden="true" />
+          <span className="full-status">
+            {isFreelance
+              ? t("Available for freelance work", "Beschikbaar voor opdrachten")
+              : t("Available for an internship", "Beschikbaar voor een stage")}
+          </span>
+          <span className="short-status">
+            {isFreelance ? "Freelance" : t("Internship", "Stage")}
+          </span>
+        </Link>
+        <MusicControl />
+      </div>
       <nav aria-label={t("Main navigation", "Hoofdnavigatie")}>
-        <NavLink to="/" end className="mobile-home">
+        <NavLink to="/" end className={isFreelance ? "mobile-home" : undefined}>
           Home
         </NavLink>
         <NavLink to="/projects">{t("Projects", "Projecten")}</NavLink>
-        <NavLink to="/services">{t("Services", "Diensten")}</NavLink>
+        {isFreelance && (
+          <NavLink to="/services">{t("Services", "Diensten")}</NavLink>
+        )}
         <Link to="/" className="wordmark" aria-label="Mahmoud Suliman home">
           MAHMOUD
         </Link>
@@ -28,6 +44,7 @@ function Header() {
         <NavLink to="/contact">Contact</NavLink>
       </nav>
       <div className="header-actions">
+        {!/^\/(nl\/?)?$/.test(pathname) && <MotionToggle />}
         <LanguageLink
           to={switchTo}
           className="language-link"

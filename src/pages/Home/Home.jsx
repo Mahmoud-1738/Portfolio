@@ -1,3 +1,5 @@
+import MotionToggle from "../../components/MotionToggle.jsx";
+import { isFreelance, contactAction, contactPath } from "../../portfolio.js";
 import Waves from "../../components/Waves.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "../../components/Link.jsx";
@@ -17,7 +19,7 @@ const slides = [
     path: "/projects",
     action: ["Explore my work", "Bekijk projecten"],
   },
-  {
+  isFreelance && {
     title: ["Services", "Diensten"],
     path: "/services",
     action: ["See pricing", "Bekijk tarieven"],
@@ -32,7 +34,7 @@ const slides = [
     path: "/contact",
     action: ["Get in touch", "Neem contact op"],
   },
-];
+].filter(Boolean);
 
 function Arrow({ angle = 0 }) {
   return (
@@ -51,20 +53,21 @@ function Arrow({ angle = 0 }) {
 
 function Home() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const touchY = useRef(null);
   const { t } = useLanguage();
   const current = slides[index];
   const title = t(...current.title);
-  const motionLabel = paused
-    ? t("Play background animation", "Achtergrondanimatie afspelen")
-    : t("Pause background animation", "Achtergrondanimatie pauzeren");
   usePageMeta(
     "",
-    t(
-      "Mahmoud Suliman, freelance web developer in Utrecht. Explore my projects, services and rates. I’m also open to internships and part-time roles.",
-      "Mahmoud Suliman, freelance webdeveloper in Utrecht. Bekijk mijn projecten, diensten en tarieven. Ik sta ook open voor een stage of bijbaan.",
-    ),
+    isFreelance
+      ? t(
+          "Mahmoud Suliman, freelance web developer in Utrecht. Explore my projects, services and rates. I’m also open to internships and part-time roles.",
+          "Mahmoud Suliman, freelance webdeveloper in Utrecht. Bekijk mijn projecten, diensten en tarieven. Ik sta ook open voor een stage of bijbaan.",
+        )
+      : t(
+          "I’m Mahmoud Suliman, a web developer studying at Grafisch Lyceum Utrecht. I’m looking for a web development internship. Explore my React, JavaScript and PHP projects.",
+          "Ik ben Mahmoud Suliman, student aan het Grafisch Lyceum Utrecht. Ik zoek een stage als webdeveloper. Bekijk mijn projecten met React, JavaScript en PHP.",
+        ),
   );
 
   useEffect(() => {
@@ -111,7 +114,7 @@ function Home() {
 
   return (
     <div className="home">
-      <Waves helix paused={paused} />
+      <Waves helix />
       <section
         className="home-stage"
         onTouchStart={(e) => {
@@ -150,12 +153,8 @@ function Home() {
               {t(...current.action)} <Arrow angle={-45} />
             </Link>
             {index === 0 && (
-              <Link
-                className="pill-link start-link"
-                to="/contact?service=project"
-              >
-                {t("Start a project", "Start een project")}{" "}
-                <Arrow angle={-45} />
+              <Link className="pill-link start-link" to={contactPath}>
+                {t(...contactAction)} <Arrow angle={-45} />
               </Link>
             )}
           </div>
@@ -177,29 +176,7 @@ function Home() {
           <span>{t("Scroll to explore", "Scroll verder")}</span>
           <span>{t("Swipe to explore", "Swipe verder")}</span>
         </div>
-        <button
-          type="button"
-          className="motion-toggle"
-          aria-label={motionLabel}
-          title={motionLabel}
-          onClick={() => setPaused((value) => !value)}
-        >
-          <svg
-            width="16"
-            height="16"
-            fill="currentColor"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path
-              d={
-                paused
-                  ? "M4 2 L14 8 4 14 Z"
-                  : "M4 2 h2.5 v12 H4 Z M9.5 2 H12 v12 H9.5 Z"
-              }
-            />
-          </svg>
-        </button>
+        <MotionToggle />
         <div className="slide-select">
           <span aria-live="polite" aria-atomic="true">
             <span className="sr-only">{title} </span>0{index + 1}{" "}

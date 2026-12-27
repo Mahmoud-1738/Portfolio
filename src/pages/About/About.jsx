@@ -1,3 +1,4 @@
+import { isFreelance } from "../../portfolio.js";
 import Waves from "../../components/Waves.jsx";
 import { Link } from "../../components/Link.jsx";
 import { useLanguage } from "../../hooks/useLanguage.js";
@@ -323,13 +324,23 @@ function About() {
             MAHMOUD
           </h1>
           <p className="about-hero__sub" data-reveal>
-            {t(
-              "I’m Mahmoud Suliman. I study Creative Software Development at Grafisch Lyceum Utrecht and I’m available for freelance web projects. I’m also looking for an internship or part-time role.",
-              "Ik ben Mahmoud Suliman. Ik studeer Creative Software Development aan het Grafisch Lyceum Utrecht en ben beschikbaar voor freelanceopdrachten. Ik zoek ook een stage of bijbaan.",
-            )}
+            {isFreelance
+              ? t(
+                  "I’m Mahmoud Suliman. I study Creative Software Development at Grafisch Lyceum Utrecht and I’m available for freelance web projects. I’m also looking for an internship or part-time role.",
+                  "Ik ben Mahmoud Suliman. Ik studeer Creative Software Development aan het Grafisch Lyceum Utrecht en ben beschikbaar voor freelanceopdrachten. Ik zoek ook een stage of bijbaan.",
+                )
+              : t(
+                  "I’m Mahmoud Suliman, a Creative Software Development student at Grafisch Lyceum Utrecht. I’m looking for a web development internship where I can build accessible interfaces and learn from other developers.",
+                  "Ik ben Mahmoud Suliman en ik studeer Creative Software Development aan het Grafisch Lyceum Utrecht. Ik zoek een stage als webdeveloper waar ik toegankelijke websites kan bouwen en van andere ontwikkelaars kan leren.",
+                )}
           </p>
-          <Link to="/services" className="pill-link">
-            {t("Services and pricing", "Diensten en tarieven")}{" "}
+          <Link
+            to={isFreelance ? "/services" : "/projects"}
+            className="pill-link"
+          >
+            {isFreelance
+              ? t("Services and pricing", "Diensten en tarieven")
+              : t("View my projects", "Bekijk mijn projecten")}{" "}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -341,7 +352,7 @@ function About() {
         <div className="about-intro__col" data-reveal>
           <p>
             {t(
-              "I like working on the details people notice when they use a website. Can a child tap a bridge on a map and see it in a film? Can they place an order on a kiosk in their own language?",
+              "I like working on the details people notice when they use a website. Can a child tap a bridge on a map and see it in a film? Can someone order food at a kiosk in their own language?",
               "Ik let op de details die voor bezoekers het verschil maken. Kan een kind op een brug op de kaart tikken en die meteen in een film zien? Kan iemand in de eigen taal bestellen bij een kiosk?",
             )}
           </p>
@@ -461,19 +472,29 @@ function About() {
           <Waves />
           <div className="about-cta__body">
             <span className="about-cta__logo" data-reveal="left">
-              {t("WORK WITH ME", "SAMENWERKEN")}
+              {isFreelance
+                ? t("WORK WITH ME", "SAMENWERKEN")
+                : t("LET’S TALK", "KENNISMAKEN")}
             </span>
             <p className="about-cta__text" data-reveal>
-              {t(
-                "I’m looking for an internship or part-time role where I can work alongside developers and designers. I’d like to keep building web apps and learn more about visual effects and game art.",
-                "Ik zoek een stage of bijbaan waarin ik met ontwikkelaars en ontwerpers kan samenwerken. Ik wil webapps blijven bouwen en meer leren over visuele effecten en game art.",
-              )}
+              {isFreelance
+                ? t(
+                    "I’m looking for an internship or part-time role where I can work alongside developers and designers. I’d like to keep building web apps and learn more about visual effects and game art.",
+                    "Ik zoek een stage of bijbaan waarin ik met ontwikkelaars en ontwerpers kan samenwerken. Ik wil webapps blijven bouwen en meer leren over visuele effecten en game art.",
+                  )
+                : t(
+                    "During my internship, I’d like to work with designers and developers, learn through code reviews and see how a team takes a feature from a first sketch to release.",
+                    "Tijdens mijn stage wil ik samenwerken met ontwerpers en ontwikkelaars, leren van codereviews en meewerken aan een functie van de eerste schets tot de release.",
+                  )}
             </p>
             <Link
               className="about-contact pill-link"
-              to="/contact?service=career"
+              to={isFreelance ? "/contact?service=career" : "/contact"}
             >
-              {t("Discuss a role", "Bespreek een vacature")} ↗
+              {isFreelance
+                ? t("Discuss a role", "Bespreek een vacature")
+                : t("Get in touch", "Neem contact op")}{" "}
+              ↗
             </Link>
           </div>
         </div>

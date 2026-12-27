@@ -421,7 +421,7 @@ select.filter-btn {
   }
 }
 @media (max-width: 860px) {
-  .projects-hero .wave-sky svg {
+  .projects-hero .wave-sky .echo-wave {
     top: 14%;
     height: 86%;
   }

@@ -1,3 +1,4 @@
+import { contactAction, contactPath } from "../../portfolio.js";
 import Waves from "../../components/Waves.jsx";
 import { useCallback, useRef, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
@@ -296,11 +297,8 @@ function Project() {
                 </div>
               </dd>
             </dl>
-            <Link
-              className="pill-link project-enquiry"
-              to="/contact?service=project"
-            >
-              {t("Start a project", "Start een project")} ↗
+            <Link className="pill-link project-enquiry" to={contactPath}>
+              {t(...contactAction)} ↗
             </Link>
           </aside>
         </div>

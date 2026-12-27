@@ -1,6 +1,6 @@
 # Mahmoud Suliman — Web developer portfolio
 
-React 19, React Router and Vite. The homepage draws a rotating double helix with the Canvas 2D API. Visitors can pause it from the slide controls. Interior pages keep the static SVG waves, blue gradient and typography. Motion is disabled for visitors who prefer reduced motion. GSAP handles section reveals. The Projects page loads its interactive phone separately on larger screens when motion is enabled.
+React 19, React Router and Vite. The homepage draws a rotating double helix with the Canvas 2D API. Visitors can pause it from the slide controls. Interior pages animate a ribbon of delayed waves. Both canvas effects share a pause control and stop when off screen. Motion is disabled for visitors who prefer reduced motion. GSAP handles section reveals. The Projects page loads its interactive phone separately on larger screens when motion is enabled.
 
 ## Run locally
 
@@ -13,11 +13,19 @@ npm run dev
 
 Open the local URL printed by Vite. Run `npm run lint` and `npm run build` to check the source. Run `npm run preview` to serve the production build in `dist/`. The provided Vercel and Netlify rewrites support direct entry to project routes.
 
+## Portfolio mode
+
+The default internship build shows availability, projects, a CV and a short contact form. Old services links redirect to Projects in the same language. Set `VITE_PORTFOLIO_MODE=freelance` in the deployment environment and rebuild to restore the Services page, prices, sales links and enquiry fields. For local development, set it in `.env.local` and restart Vite.
+
+## Optional music
+
+Add a track you have permission to publish as `src/assets/music.mp3` and rebuild. The header shows a music button only when the file exists. Playback starts on request at a low volume, loops across page changes and drives the inner waves with low-frequency audio. Removing the file and rebuilding hides the button again.
+
 ## Freelance work and languages
 
 - English pages keep their existing URLs. Add `/nl` before the path to open a Dutch page. The header language switch preserves the current page and query string. Use the internal [Link and NavLink components](src/components/Link.jsx) with paths starting with `/`.
 - Edit [services.js](src/data/services.js) for prices, units and copy in both languages. Keep service IDs stable so saved links such as `/nl/contact?service=shop` still work. Add client-approved quotes to `testimonials` with `author`, `en` and `nl`. An empty list hides that section.
-- The contact form uses the same service list. Career and general enquiries skip the budget field. Test `/contact?service=career` for recruitment. The email subject reflects the topic.
+- In freelance mode, the contact form uses the same service list. Career and general enquiries skip the budget field. Test `/contact?service=career` for recruitment. The email subject reflects the topic.
 - Keep Dutch [project descriptions and captions](src/data/projects.nl.js) keyed by the corresponding English project ID. The original screenshots and CV are shared across languages.
 
 ## Content
@@ -30,7 +38,7 @@ Open the local URL printed by Vite. Run `npm run lint` and `npm run build` to ch
 ## Manual checks
 
 1. On Home, use the mouse wheel, swipe, keyboard arrows and slide buttons. Check the destination for each word. Pause and resume the helix, then check that it stays still with reduced motion enabled.
-2. On Projects, switch between the three views, filter by team or solo, search by technology, change year order and clear an empty result.
+2. On Projects, switch between the three views, filter by team or solo when both are available, search by technology, change year order and clear an empty result.
 3. Open an individual project directly, use the gallery buttons and arrow keys, and check its website or source link.
 4. Test About and Contact at narrow widths. Test form responses with a mocked endpoint to avoid sending test messages.
 5. Turn on reduced motion and verify that the content is readable and the 3D model stays unloaded.

@@ -8,7 +8,7 @@ export const dutchProjects = {
     ],
     description:
       "Met een team van vier bouwden we een tweetalige website voor onze opdrachtgever EJH Photography. De fotograaf wilde zijn werk laten zien en fine art prints verkopen in het Nederlands en Engels. Hij wilde zijn foto’s, voorraad en bestellingen op één plek beheren.",
-    role: "Ik bouwde de openbare fotogalerij en de functies in het CMS waarmee de fotograaf foto’s kan ordenen en bijschriften in beide talen kan schrijven. Ik nam ook werk over dat nog niet af was. Uiteindelijk bouwde ik ongeveer de helft van het CMS. Daarnaast was ik verantwoordelijk voor de winkelwagen, de berekening van de verzendkosten en het afrekenen via PayPal.",
+    role: "Ik bouwde de winkelwagen en het afrekenproces, inclusief het adresformulier en de berekening van de verzendkosten. Ik koppelde de webshop aan PayPal zodat de fotograaf betalingen voor zijn prints kon ontvangen. Ook bouwde ik de openbare fotogalerij en de functies waarmee de fotograaf foto’s kan ordenen en bijschriften in beide talen kan schrijven. Ik nam extra werk over en bouwde in totaal ongeveer de helft van het CMS.",
     database: {
       challenge:
         "Dit was de eerste keer dat ik een webshop met PayPal bouwde. Het lastigste vond ik bepalen welke gegevens in welke tabel hoorden en hoe ik de tabellen aan elkaar moest koppelen. Eén bestelling kan meerdere prints bevatten en dezelfde print kan in verschillende bestellingen voorkomen.",
@@ -18,7 +18,7 @@ export const dutchProjects = {
     highlights: [
       "Bezoekers kunnen de galerij op categorie filteren en een foto vergroten.",
       "Ik testte de verzendkosten voor vier landen met verschillende printformaten. Zodra één print groter is dan A4, gaat de hele bestelling in een koker in plaats van een envelop.",
-      "Ik richtte de PayPal-testomgeving voor het team in. De webshop vergelijkt het betaalde bedrag met het bestelbedrag voordat de bestelling de status ‘betaald’ krijgt.",
+      "Ik gebruikte de Orders API van PayPal om betalingen te innen. Mijn code controleert of het betaalde bedrag klopt voordat de bestelling de status ‘betaald’ krijgt.",
     ],
     credit: "Fotografie © EJH Photography",
   },

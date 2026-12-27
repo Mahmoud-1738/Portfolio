@@ -36,7 +36,7 @@ const PROJECTS = [
     ],
     description:
       "Our team of four built a bilingual website for our client, EJH Photography. The photographer wanted to showcase his work and sell fine art prints in Dutch and English, with one place to manage photos, stock and orders.",
-    role: "I built the public portfolio gallery and the CMS tools the photographer uses to organise photos and write captions in both languages. I took over some unfinished work and ended up building about half of the CMS. I was also responsible for the cart, shipping calculations and PayPal checkout.",
+    role: "I built the shopping cart and checkout, including the address form and shipping calculations. I also integrated PayPal so the photographer could receive payments for print orders. I built the public gallery and the tools for organising photos and writing bilingual captions. After taking on additional work, I built about half of the CMS in total.",
     database: {
       challenge:
         "This was my first time building an online shop with PayPal. The hardest part was deciding how to split the data into tables and connect them. One order can include several prints, and the same print can appear in many orders.",
@@ -46,7 +46,7 @@ const PROJECTS = [
     highlights: [
       "Visitors can filter the gallery by category and open a photo for a closer look.",
       "I tested shipping to four countries with different print sizes. A single print larger than A4 changes the whole shipment from an envelope to a tube.",
-      "I set up the PayPal sandbox for the team. The shop checks the payment amount against the order total before marking the order as paid.",
+      "I used PayPal’s Orders API to capture payments. My code checks that the amount matches the order total before marking the order as paid.",
     ],
     live: "https://www.ejhphotography.com/en",
     credit: "Photography © EJH Photography",

@@ -43,6 +43,8 @@ const PROJECTS = [
       payment:
         "The shop saves the order as pending and sends the customer to PayPal, where they can use their account or pay by card. Once they approve the payment, my server code captures it and checks the amount against the order total before marking the order as paid.",
     },
+    orderEmails:
+      "I automated two emails in the customer’s chosen language. Once payment is confirmed, the customer receives a receipt with their order number. When the photographer marks the order as shipped and enters the PostNL tracking number, the shop emails the customer a link to track the parcel.",
     database: {
       challenge:
         "This was my first time building an online shop with PayPal. The hardest part was deciding how to split the data into tables and connect them. One order can include several prints, and the same print can appear in many orders.",

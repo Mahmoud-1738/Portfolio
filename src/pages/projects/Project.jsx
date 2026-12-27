@@ -208,6 +208,15 @@ function Project() {
               </section>
             )}
 
+            {project.orderEmails && (
+              <section data-reveal>
+                <h2 className="project-h2">
+                  {t("Order and shipping emails", "Bestel- en verzendmails")}
+                </h2>
+                <p className="project-desc">{project.orderEmails}</p>
+              </section>
+            )}
+
             {project.database && (
               <section data-reveal>
                 <h2 className="project-h2">

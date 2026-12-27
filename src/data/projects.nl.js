@@ -15,6 +15,8 @@ export const dutchProjects = {
       payment:
         "De webshop slaat de bestelling op in afwachting van betaling en stuurt de klant door naar PayPal. Daar kan de klant betalen met een PayPal-account of betaalkaart. Na goedkeuring int de webshop de betaling. Op de server controleer ik of het bedrag overeenkomt met het totaal van de bestelling. Pas als het bedrag klopt, krijgt de bestelling de status ‘betaald’.",
     },
+    orderEmails:
+      "Ik automatiseerde twee e-mails in de taal die de klant kiest. Zodra de betaling is bevestigd, ontvangt de klant een betaalbewijs met het bestelnummer. Wanneer de fotograaf de bestelling als verzonden markeert en de PostNL-code invoert, mailt de webshop de klant automatisch een track-en-tracelink.",
     database: {
       challenge:
         "Dit was de eerste keer dat ik een webshop met PayPal bouwde. Het lastigste vond ik bepalen welke gegevens in welke tabel hoorden en hoe ik de tabellen aan elkaar moest koppelen. Eén bestelling kan meerdere prints bevatten en dezelfde print kan in verschillende bestellingen voorkomen.",

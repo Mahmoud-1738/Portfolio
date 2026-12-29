@@ -19,7 +19,9 @@ The default internship build shows availability, projects, a CV and a short cont
 
 ## Optional music
 
-Visitors press **Music** in the header to start playback. **Next track** skips to the next song. The playlist loops in order of most recent upload, with ties sorted by title. The interior waves respond to bass frequencies. The site requests no music before the visitor presses a playback control.
+Visitors press **Music** in the header to start playback. **Next track** skips to the next song. The playlist loops in order of most recent upload, with ties sorted by title. The site requests no music before the visitor presses a playback control.
+
+The [audio analyser](src/music/response.js) measures bass, midrange and treble before the volume adjustment. Bass and sudden beats open the waves and the homepage helix. Midrange bends the waves and treble adds fine ripples and brightens the helix points. The motion control freezes both effects independently of playback. They also respect reduced motion.
 
 1. Open `/music` or `/nl/music` to check the live playlist and preview an MP3 between one second and five minutes, up to 4 MiB. The preview stays on your device.
 2. Select **Save MP3** to save a copy without ID3 tags or cover art. Choose a filename that works as a public track title. Only publish music you have the right to share. The file will be public and remain in Git history.

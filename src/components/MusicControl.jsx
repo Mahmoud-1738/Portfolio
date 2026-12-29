@@ -32,8 +32,9 @@ export default function MusicControl({ preview, onReady, onFailure }) {
       if (!analyserRef.current && window.AudioContext) {
         const context = new AudioContext();
         const meter = context.createAnalyser();
-        meter.fftSize = 1024;
-        meter.smoothingTimeConstant = 0.88;
+        meter.fftSize = 2048;
+        // The animation smooths each band separately so beats stay sharp.
+        meter.smoothingTimeConstant = 0;
         const gain = context.createGain();
         gain.gain.value = 0.25;
         context.createMediaElementSource(audio).connect(meter);

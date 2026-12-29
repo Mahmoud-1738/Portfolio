@@ -5,6 +5,7 @@ import {
   useRef,
   useSyncExternalStore,
 } from "react";
+import { createMusicResponse } from "../music/response.js";
 
 const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 function onMotionChange(callback) {
@@ -22,6 +23,7 @@ export function useAnimatedCanvas(draw) {
   );
   const ref = useRef(null);
   const elapsed = useRef(0);
+  const response = useRef(null);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -29,8 +31,9 @@ export function useAnimatedCanvas(draw) {
     if (!ctx) return;
     let width, height, frame, last;
     let visible = false;
-    const paint = () =>
-      draw(ctx, width, height, elapsed.current, analyserRef.current);
+    // Keep the current pose when motion is paused, including across resizes.
+    const music = (response.current ??= createMusicResponse());
+    const paint = () => draw(ctx, width, height, elapsed.current, music.levels);
     const resize = () => {
       width = canvas.clientWidth;
       height = canvas.clientHeight;
@@ -43,8 +46,13 @@ export function useAnimatedCanvas(draw) {
     };
     function tick(now) {
       if (last == null) last = now;
-      if (now - last >= 1000 / 30 - 1) {
-        elapsed.current = elapsed.current + Math.min(now - last, 100);
+      const active = analyserRef.current?.context.state === "running";
+      if (now - last >= 1000 / (active ? 60 : 30) - 1) {
+        const dt = Math.min(now - last, 100);
+        const { bass, mid, beat } = music.sample(analyserRef.current, dt);
+        // Integrate speed so a drum hit moves the wave forward without
+        // snapping it backwards when the sound fades.
+        elapsed.current += dt * (1 + mid + 0.6 * bass + 2.6 * beat);
         last = now;
         paint();
       }

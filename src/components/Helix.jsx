@@ -5,7 +5,7 @@ const PERIOD = 16000;
 
 // Project two opposing helices onto a diagonal axis. A strand's depth controls
 // its brightness, and its cross-section opens into a fan of fine filaments.
-function drawHelix(ctx, width, height, time) {
+function drawHelix(ctx, width, height, time, { bass, mid, high, beat }) {
   const phase = (TAU * (time % PERIOD)) / PERIOD;
   if (!width || !height) return;
   ctx.clearRect(0, 0, width, height);
@@ -13,6 +13,9 @@ function drawHelix(ctx, width, height, time) {
   const rise = height * (portrait ? 0.62 : 0.52);
   const length = Math.hypot(width, rise);
   const radius = Math.min(height * 0.115, length * 0.095);
+  // Open the double helix on a kick without changing the spacing of its links.
+  const spread = radius * (1 + 0.23 * bass + 0.32 * beat);
+  const twist = 0.22 + 0.16 * mid;
   const pitch = Math.min(radius * 6.1, length * 0.44);
   const size = Math.min(1.5, Math.max(0.65, radius / 98));
   const step = pitch / 30;
@@ -24,11 +27,12 @@ function drawHelix(ctx, width, height, time) {
   ctx.lineCap = "round";
 
   // The axis bows slightly, leaving space around the title and navigation.
-  const axis = (x) => -radius * 0.38 * Math.sin((TAU * x) / length);
+  const axis = (x) =>
+    -radius * (0.38 + 0.24 * mid) * Math.sin((TAU * x) / length);
   const angle = (x) => (TAU * x) / pitch - phase;
   const point = (x, strand, offset = 0) => {
-    const a = angle(x) + strand + offset * 0.22;
-    const r = radius * (1 + offset * 0.16);
+    const a = angle(x) + strand + offset * twist;
+    const r = spread * (1 + offset * 0.16);
     return axis(x) + r * Math.cos(a);
   };
 
@@ -71,7 +75,7 @@ function drawHelix(ctx, width, height, time) {
       const x = i * step;
       const y = point(x, strand);
       const near = 0.5 + 0.5 * Math.sin(angle(x) + strand);
-      const r = size * (1.45 + near * 1.65);
+      const r = size * (1.45 + near * 1.65) * (1 + 0.65 * high);
       const bloom = ctx.createRadialGradient(x, y, 0, x, y, 5 * r);
       bloom.addColorStop(0, "#87dfff");
       bloom.addColorStop(0.28, "#379aff80");

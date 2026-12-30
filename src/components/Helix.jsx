@@ -3,6 +3,26 @@ import { useAnimatedCanvas } from "../hooks/useAnimatedCanvas.js";
 const TAU = Math.PI * 2;
 const PERIOD = 16000;
 
+// Every point has the same glow. Rasterize it once and scale it with the music.
+let glow;
+function pointGlow() {
+  if (glow) return glow;
+  glow = document.createElement("canvas");
+  glow.width = glow.height = 100;
+  const ctx = glow.getContext("2d");
+  const bloom = ctx.createRadialGradient(50, 50, 0, 50, 50, 50);
+  bloom.addColorStop(0, "#87dfff");
+  bloom.addColorStop(0.28, "#379aff80");
+  bloom.addColorStop(1, "#2185ff00");
+  ctx.fillStyle = bloom;
+  ctx.fillRect(0, 0, 100, 100);
+  ctx.fillStyle = "#ebfaff";
+  ctx.beginPath();
+  ctx.arc(50, 50, 10, 0, TAU);
+  ctx.fill();
+  return glow;
+}
+
 // Project two opposing helices onto a diagonal axis. A strand's depth controls
 // its brightness, and its cross-section opens into a fan of fine filaments.
 function drawHelix(ctx, width, height, time, { bass, mid, high, beat }) {
@@ -20,6 +40,7 @@ function drawHelix(ctx, width, height, time, { bass, mid, high, beat }) {
   const size = Math.min(1.5, Math.max(0.65, radius / 98));
   const step = pitch / 30;
   const limit = length / 2 + radius;
+  const sprite = pointGlow();
 
   ctx.save();
   ctx.translate(width / 2, height * 0.47);
@@ -27,9 +48,11 @@ function drawHelix(ctx, width, height, time, { bass, mid, high, beat }) {
   ctx.lineCap = "round";
 
   // The axis bows slightly, leaving space around the title and navigation.
-  const axis = (x) =>
-    -radius * (0.38 + 0.24 * mid) * Math.sin((TAU * x) / length);
-  const angle = (x) => (TAU * x) / pitch - phase;
+  const bow = -radius * (0.38 + 0.24 * mid);
+  const arcRate = TAU / length;
+  const twistRate = TAU / pitch;
+  const axis = (x) => bow * Math.sin(arcRate * x);
+  const angle = (x) => twistRate * x - phase;
   const point = (x, strand, offset = 0) => {
     const a = angle(x) + strand + offset * twist;
     const r = spread * (1 + offset * 0.16);
@@ -64,9 +87,31 @@ function drawHelix(ctx, width, height, time, { bass, mid, high, beat }) {
       const t = j / 10;
       ctx.globalAlpha = j === 0 ? 1 : 0.55 - 0.32 * Math.abs(t);
       ctx.lineWidth = (j === 0 ? 1.8 : 0.8) * size;
+      // Match the helix slope at both ends of each arc. Twelve smooth
+      // curves per turn replace 144 short lines per filament.
+      const stepX = pitch / 12;
+      const handle = stepX / 3;
+      const r = spread * (1 + t * 0.16);
+      const offset = strand + t * twist;
+      let prevY, prevSlope;
       ctx.beginPath();
-      for (let x = -limit; x <= limit; x += pitch / 144) {
-        ctx.lineTo(x, point(x, strand, t));
+      for (let x = -limit; x < limit + stepX; x += stepX) {
+        const a = angle(x) + offset;
+        const y = axis(x) + r * Math.cos(a);
+        const slope =
+          bow * arcRate * Math.cos(arcRate * x) - r * twistRate * Math.sin(a);
+        if (prevY === undefined) ctx.moveTo(x, y);
+        else
+          ctx.bezierCurveTo(
+            x - 2 * handle,
+            prevY + prevSlope * handle,
+            x - handle,
+            y - slope * handle,
+            x,
+            y,
+          );
+        prevY = y;
+        prevSlope = slope;
       }
       ctx.stroke();
     }
@@ -76,17 +121,8 @@ function drawHelix(ctx, width, height, time, { bass, mid, high, beat }) {
       const y = point(x, strand);
       const near = 0.5 + 0.5 * Math.sin(angle(x) + strand);
       const r = size * (1.45 + near * 1.65) * (1 + 0.65 * high);
-      const bloom = ctx.createRadialGradient(x, y, 0, x, y, 5 * r);
-      bloom.addColorStop(0, "#87dfff");
-      bloom.addColorStop(0.28, "#379aff80");
-      bloom.addColorStop(1, "#2185ff00");
       ctx.globalAlpha = 0.36 + 0.64 * near;
-      ctx.fillStyle = bloom;
-      ctx.fillRect(x - 5 * r, y - 5 * r, 10 * r, 10 * r);
-      ctx.fillStyle = "#ebfaff";
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, TAU);
-      ctx.fill();
+      ctx.drawImage(sprite, x - 5 * r, y - 5 * r, 10 * r, 10 * r);
     }
   }
   ctx.restore();

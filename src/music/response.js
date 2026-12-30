@@ -49,5 +49,28 @@ export function createMusicResponse() {
     response.high = follow(response.high, high, ms, 32, 115);
     return response;
   }
-  return { levels: response, sample };
+  return { sample };
+}
+
+// Keep short transients in the analyser, but ease the drawing toward them.
+// The ribbon's travel speed changes more slowly than its shape.
+export function createMusicMotion() {
+  const { sample } = createMusicResponse();
+  const pose = { time: 0, bass: 0, mid: 0, high: 0, beat: 0 };
+  let speed = 1;
+
+  function advance(analyser, elapsed) {
+    // Drop excess time after a stalled frame instead of leaping forward.
+    const dt = Math.min(elapsed, 1000 / 30);
+    const target = sample(analyser, dt);
+    pose.beat = follow(pose.beat, target.beat, dt, 58, 72);
+    pose.bass = follow(pose.bass, target.bass, dt, 72, 85);
+    pose.mid = follow(pose.mid, target.mid, dt, 82, 95);
+    pose.high = follow(pose.high, target.high, dt, 52, 70);
+
+    const pace = 1 + 0.85 * pose.mid + 0.55 * pose.bass + 1.5 * pose.beat;
+    speed = follow(speed, pace, dt, 150, 210);
+    pose.time += speed * dt;
+  }
+  return { pose, advance };
 }
